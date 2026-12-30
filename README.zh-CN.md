@@ -35,7 +35,7 @@ Didoo Skill 采用 [Agent Skills](https://agentskills.io) 目录结构：`skills
 `SKILL.md`、它的 references 和 scripts。
 
 ```bash
-npx skills add Didoo-AI/didoo-skill --skill didoo
+npx skills add Didoo-AI/didoo-skill
 ```
 
 - 支持 Claude Code、Codex、Cursor、Gemini CLI、WorkBuddy 和其他 Agent Skills 客户端。

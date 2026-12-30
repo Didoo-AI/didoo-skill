@@ -34,7 +34,7 @@ Didoo Skill follows the [Agent Skills](https://agentskills.io) layout: `skills/d
 `SKILL.md`, its references, and its scripts.
 
 ```bash
-npx skills add Didoo-AI/didoo-skill --skill didoo
+npx skills add Didoo-AI/didoo-skill
 ```
 
 - Works with Claude Code, Codex, Cursor, Gemini CLI, WorkBuddy, and other Agent Skills clients.
