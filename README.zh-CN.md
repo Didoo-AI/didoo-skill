@@ -34,7 +34,7 @@ Didoo Skill 采用 [Agent Skills](https://agentskills.io) 目录结构：`skills
 npx skills add Didoo-AI/didoo-skill --skill didoo
 ```
 
-- 支持 Claude Code、Codex、Cursor、Gemini CLI 和其他 Agent Skills 客户端。
+- 支持 Claude Code、Codex、Cursor、Gemini CLI、WorkBuddy 和其他 Agent Skills 客户端。
 - 加 `-g` 可安装到用户目录，而不是当前项目。
 - 用 `--agent <name>` 指定客户端；不指定时由安装器按默认选择。
 - `npx skills check` 查看可用更新，`npx skills update` 更新已安装的 Skill。

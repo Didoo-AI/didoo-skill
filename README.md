@@ -32,7 +32,7 @@ Didoo Skill follows the [Agent Skills](https://agentskills.io) layout: `skills/d
 npx skills add Didoo-AI/didoo-skill --skill didoo
 ```
 
-- Works with Claude Code, Codex, Cursor, Gemini CLI, and other Agent Skills clients.
+- Works with Claude Code, Codex, Cursor, Gemini CLI, WorkBuddy, and other Agent Skills clients.
 - Add `-g` to install in your user directory rather than in the current project.
 - Use `--agent <name>` to target a specific client; without it, the installer uses its default
   selection.
