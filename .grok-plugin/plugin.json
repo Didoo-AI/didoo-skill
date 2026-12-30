@@ -1,0 +1,22 @@
+{
+  "name": "didoo",
+  "description": "Remake viral videos or create original videos with Didoo. Remake a reference video or start from a brief, then render with Didoo MCP or locally in HTML. Didoo MCP requires sign-in on first use; paid generation runs only after your approval.",
+  "author": {
+    "name": "Didoo AI",
+    "url": "https://didoo.ai"
+  },
+  "homepage": "https://didoo.ai",
+  "repository": "https://github.com/Didoo-AI/didoo-skill",
+  "license": "MIT",
+  "keywords": [
+    "didoo",
+    "didoo skill",
+    "didoo mcp",
+    "ai-video",
+    "viral-video",
+    "video-remake",
+    "html-video"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

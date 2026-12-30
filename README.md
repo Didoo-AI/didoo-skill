@@ -25,8 +25,8 @@
 
 ## Install
 
-Install the Skill with the Agent Skills CLI, or use the Claude Code plugin to also register Didoo
-MCP.
+Install the Skill with the Agent Skills CLI, or use a native Claude Code, Codex, or Grok Build
+plugin to also register Didoo MCP.
 
 ### Agent Skills CLI
 
@@ -37,29 +37,45 @@ Didoo Skill follows the [Agent Skills](https://agentskills.io) layout: `skills/d
 npx skills add Didoo-AI/didoo-skill
 ```
 
-- Works with Claude Code, Codex, Cursor, Gemini CLI, WorkBuddy, and other Agent Skills clients.
+- Works with Claude Code, Codex, Cursor, Gemini CLI, Grok Build, WorkBuddy, and other Agent Skills clients.
 - Add `-g` to install in your user directory rather than in the current project.
 - Use `--agent <name>` to target a specific client; without it, the installer uses its default
   selection.
 - `npx skills check` reports available updates, and `npx skills update` updates installed Skills.
-- The Agent Skills CLI installs only `skills/didoo/`. The Skill carries its own MIT and third-party
-  license files.
+- The Agent Skills CLI installs only `skills/didoo/`. To connect Didoo MCP as well, use a native
+  plugin below or set up the server at <https://didoo.ai/mcp>. The Skill carries its own MIT and
+  third-party license files.
 
-### Claude Code plugin
+### Native plugins
 
-Inside Claude Code, install the Skill and its Didoo MCP connection together:
+Each plugin loads the Skill and registers the Didoo MCP server through the repository's `.mcp.json`.
+Complete the OAuth sign-in the first time your client prompts you.
+
+#### Claude Code
 
 ```text
 /plugin marketplace add Didoo-AI/didoo-skill
 /plugin install didoo@didoo-ai
 ```
 
-The plugin registers the Didoo MCP server through its bundled `.mcp.json`. Complete the OAuth
-sign-in the first time Claude Code asks. The `npx skills add` path installs the Skill only, so if
-you use that path, connect Didoo MCP separately at <https://didoo.ai/mcp>.
-
 To update the plugin later, run `claude plugin update didoo@didoo-ai` in a shell. The new version
 loads in your next session, or after `/reload-plugins`.
+
+#### Codex
+
+```bash
+codex plugin marketplace add Didoo-AI/didoo-skill
+codex plugin add didoo@didoo-ai
+```
+
+#### Grok Build
+
+```bash
+grok plugin marketplace add Didoo-AI/didoo-skill
+grok plugin install didoo --trust
+```
+
+`--trust` activates the plugin's Skill and MCP server; install only from sources you trust.
 
 ## Why Didoo Skill
 
@@ -142,9 +158,9 @@ request an MCP render.
   The Skill does not download or install a browser.
 - A writable local working directory for rendering and assembly.
 
-Connect Didoo MCP with the per-agent setup at <https://didoo.ai/mcp>; the Claude Code plugin already
-registers the server. The Skill does not store credentials. It does not install a product CLI or
-require a local Runtime Profile.
+Connect Didoo MCP with the per-agent setup at <https://didoo.ai/mcp>; the Claude Code, Codex, and
+Grok Build plugins already register the server. The Skill does not store credentials. It does not
+install a product CLI or require a local Runtime Profile.
 
 ## Cost and approval
 
@@ -174,9 +190,9 @@ Yes. Start with a brief and no reference; the Skill builds the production from t
 
 ### Do I need Didoo MCP?
 
-Only for plan→MCP mode. The HTML-native mode works without MCP. The Claude Code plugin includes the
-Didoo MCP registration; if you install the Skill another way, connect Didoo MCP separately at
-<https://didoo.ai/mcp>.
+Only for plan→MCP mode. The HTML-native mode works without MCP. The Claude Code, Codex, and Grok
+Build plugins include the Didoo MCP registration; if you install the Skill another way, connect
+Didoo MCP separately at <https://didoo.ai/mcp>.
 
 ### Can I render locally without paid models?
 
@@ -186,7 +202,7 @@ video-model call. The Skill is MIT licensed; Didoo MCP usage follows Didoo's ter
 ### Which agents can use Didoo Skill?
 
 Any Agent Skills client that can read the Skill and run its Node.js scripts, including Claude Code,
-Codex, Cursor, Gemini CLI, and WorkBuddy.
+Codex, Cursor, Gemini CLI, Grok Build, and WorkBuddy.
 
 ### Is Didoo Skill open source?
 
@@ -197,16 +213,19 @@ third-party notices.
 
 | Path | What it is |
 | --- | --- |
+| `.agents/plugins/` | Codex plugin marketplace index |
 | `.claude-plugin/` | Claude Code plugin manifest and self-hosted marketplace metadata |
-| `.mcp.json` | Didoo MCP server registration for the Claude Code plugin |
+| `.codex-plugin/` | Codex plugin manifest |
+| `.grok-plugin/` | Grok Build plugin manifest and self-hosted marketplace metadata |
+| `.mcp.json` | Didoo MCP server registration for the native plugins |
 | `skills/didoo/SKILL.md` | The entry point: mode selection and the production protocol |
 | `skills/didoo/references/creation/` | Plan creation, reference reading, material checks, timing, plan values, and local assembly |
 | `skills/didoo/references/html/` | HTML-native scenes, assets, quality rules, and a minimal example |
 | `skills/didoo/references/playbooks/` | Formats and craft guidance |
 | `skills/didoo/scripts/html-render/` | The bundled HTML-native renderer |
 
-Only the contents of `skills/didoo/` are installed by the Agent Skills CLI. The Claude Code plugin
-also loads the Skill, the plugin manifest, and `.mcp.json`.
+Only the contents of `skills/didoo/` are installed by the Agent Skills CLI. The native plugins also
+load the Skill and `.mcp.json`.
 
 ## License
 

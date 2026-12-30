@@ -27,7 +27,7 @@
 
 ## 安装
 
-用 Agent Skills CLI 安装 Skill，或在 Claude Code 里用插件把 Didoo MCP 也一起注册。
+用 Agent Skills CLI 安装 Skill，或使用 Claude Code、Codex 或 Grok Build 的原生插件一并注册 Didoo MCP。
 
 ### Agent Skills CLI
 
@@ -38,25 +38,41 @@ Didoo Skill 采用 [Agent Skills](https://agentskills.io) 目录结构：`skills
 npx skills add Didoo-AI/didoo-skill
 ```
 
-- 支持 Claude Code、Codex、Cursor、Gemini CLI、WorkBuddy 和其他 Agent Skills 客户端。
+- 支持 Claude Code、Codex、Cursor、Gemini CLI、Grok Build、WorkBuddy 和其他 Agent Skills 客户端。
 - 加 `-g` 可安装到用户目录，而不是当前项目。
 - 用 `--agent <name>` 指定客户端；不指定时由安装器按默认选择。
 - `npx skills check` 查看可用更新，`npx skills update` 更新已安装的 Skill。
-- Agent Skills CLI 只安装 `skills/didoo/`。Skill 自己带有 MIT 和第三方许可证文件。
+- Agent Skills CLI 只安装 `skills/didoo/`。要同时连接 Didoo MCP，使用下方的原生插件，或在
+  <https://didoo.ai/mcp> 配置服务器。Skill 自己带有 MIT 和第三方许可证文件。
 
-### Claude Code 插件
+### 原生插件
 
-在 Claude Code 里，插件会同时加载 Skill 并注册 Didoo MCP 连接：
+每个插件都会加载 Skill，并通过仓库的 `.mcp.json` 注册 Didoo MCP 服务器。客户端首次提示时，请完成 OAuth 登录。
+
+#### Claude Code
 
 ```text
 /plugin marketplace add Didoo-AI/didoo-skill
 /plugin install didoo@didoo-ai
 ```
 
-插件通过自带的 `.mcp.json` 注册 Didoo MCP 服务器；首次使用时按 Claude Code 提示完成 OAuth。
-如果使用 `npx skills add`，它只安装 Skill，Didoo MCP 仍需在 <https://didoo.ai/mcp> 单独连接。
-
 之后要更新插件，可在终端运行 `claude plugin update didoo@didoo-ai`；新版本在下次会话生效，或在当前会话运行 `/reload-plugins`。
+
+#### Codex
+
+```bash
+codex plugin marketplace add Didoo-AI/didoo-skill
+codex plugin add didoo@didoo-ai
+```
+
+#### Grok Build
+
+```bash
+grok plugin marketplace add Didoo-AI/didoo-skill
+grok plugin install didoo --trust
+```
+
+`--trust` 会启用插件的 Skill 和 MCP 服务器；只安装你信任的来源。
 
 <a id="why-didoo-skill"></a>
 
@@ -133,8 +149,8 @@ ffmpeg 生成 MP4。这个模式不创建 plan，也不发起 MCP 渲染。
   Skill 不会下载或安装浏览器。
 - 用于渲染和拼装的可写本地工作目录。
 
-按 <https://didoo.ai/mcp> 中当前 agent 的说明连接 Didoo MCP；Claude Code 插件已经注册了服务器。
-Skill 不保存凭据，也不安装产品 CLI，不需要本地 Runtime Profile。
+按 <https://didoo.ai/mcp> 中当前 agent 的说明连接 Didoo MCP；Claude Code、Codex 和 Grok Build
+插件已经注册了服务器。Skill 不保存凭据，也不安装产品 CLI，不需要本地 Runtime Profile。
 
 ## 费用与授权
 
@@ -161,8 +177,8 @@ Didoo Skill 是面向编程 agent 的开源 Agent Skill。它把参考视频复�
 
 ### 一定要用 Didoo MCP 吗？
 
-只有 plan→MCP 模式需要。HTML 原生模式不依赖 MCP。Claude Code 插件已经带有 Didoo MCP 注册；
-用其他方式安装 Skill 时，需要通过 <https://didoo.ai/mcp> 单独连接。
+只有 plan→MCP 模式需要。HTML 原生模式不依赖 MCP。Claude Code、Codex 和 Grok Build 插件已经带有
+Didoo MCP 注册；用其他方式安装 Skill 时，需要通过 <https://didoo.ai/mcp> 单独连接。
 
 ### 不调用付费模型也能渲染吗？
 
@@ -172,7 +188,7 @@ MIT 许可；Didoo MCP 的使用受 Didoo 条款约束。
 ### 支持哪些 agent？
 
 任何能读取 Skill 并运行其 Node.js 脚本的 Agent Skills 客户端，包括 Claude Code、Codex、
-Cursor、Gemini CLI 和 WorkBuddy。
+Cursor、Gemini CLI、Grok Build 和 WorkBuddy。
 
 ### Didoo Skill 是开源的吗？
 
@@ -182,16 +198,18 @@ Cursor、Gemini CLI 和 WorkBuddy。
 
 | 路径 | 内容 |
 | --- | --- |
+| `.agents/plugins/` | Codex 插件 marketplace 索引 |
 | `.claude-plugin/` | Claude Code 插件清单和自托管 marketplace 元数据 |
-| `.mcp.json` | Claude Code 插件使用的 Didoo MCP 服务器注册 |
+| `.codex-plugin/` | Codex 插件清单 |
+| `.grok-plugin/` | Grok Build 插件清单和自托管 marketplace 元数据 |
+| `.mcp.json` | 原生插件使用的 Didoo MCP 服务器注册 |
 | `skills/didoo/SKILL.md` | 入口：模式选择和生产协议 |
 | `skills/didoo/references/creation/` | plan 创建、参考片解读、素材体检、时长、取值表和本地拼装 |
 | `skills/didoo/references/html/` | HTML 原生场景、素材、质量规则和一个最小示例 |
 | `skills/didoo/references/playbooks/` | 体裁和技法 |
 | `skills/didoo/scripts/html-render/` | Skill 自带的 HTML 原生渲染器 |
 
-Agent Skills CLI 只会安装 `skills/didoo/` 里的内容。Claude Code 插件还会加载 Skill、插件清单和
-`.mcp.json`。
+Agent Skills CLI 只会安装 `skills/didoo/` 里的内容。原生插件还会加载 Skill 和 `.mcp.json`。
 
 ## 许可证
 

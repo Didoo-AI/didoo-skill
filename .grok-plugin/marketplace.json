@@ -1,0 +1,29 @@
+{
+  "name": "didoo-ai",
+  "description": "Didoo AI plugins for coding agents.",
+  "owner": {
+    "name": "Didoo AI"
+  },
+  "plugins": [
+    {
+      "name": "didoo",
+      "description": "Remake viral videos or create original videos with Didoo, using Didoo MCP or local HTML rendering.",
+      "category": "media",
+      "source": {
+        "type": "local",
+        "path": "./"
+      },
+      "homepage": "https://didoo.ai",
+      "keywords": [
+        "didoo",
+        "didoo skill",
+        "didoo mcp"
+      ],
+      "domains": [
+        "didoo.ai",
+        "www.didoo.ai",
+        "mcp.didoo.ai"
+      ]
+    }
+  ]
+}

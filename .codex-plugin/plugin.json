@@ -1,0 +1,45 @@
+{
+  "name": "didoo",
+  "description": "Remake viral videos or create original videos with Didoo. Installs the Didoo Skill and registers the Didoo MCP server.",
+  "author": {
+    "name": "Didoo AI",
+    "url": "https://didoo.ai"
+  },
+  "homepage": "https://didoo.ai",
+  "repository": "https://github.com/Didoo-AI/didoo-skill",
+  "license": "MIT",
+  "keywords": [
+    "agent-skill",
+    "ai-video",
+    "viral-video",
+    "video-remake",
+    "mcp",
+    "html-video"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Didoo Skill",
+    "shortDescription": "Remake or create videos",
+    "longDescription": "Didoo Skill lets coding agents remake a viral video with your product, brand, voice, and story, or create a new video from a brief. It renders through Didoo MCP or locally with HTML. Didoo MCP requires OAuth, and paid generation runs only after your approval.",
+    "developerName": "Didoo AI",
+    "category": "Creativity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://didoo.ai",
+    "privacyPolicyURL": "https://didoo.ai/privacy",
+    "termsOfServiceURL": "https://didoo.ai/terms",
+    "supportURL": "https://github.com/Didoo-AI/didoo-skill/issues",
+    "defaultPrompt": [
+      "Remake this reference video for my product.",
+      "Create a 20-second product video from this brief.",
+      "Make a 20-second HTML explainer and render it locally."
+    ],
+    "brandColor": "#098DE2",
+    "composerIcon": "./assets/logo-512.png",
+    "logo": "./assets/logo-512.png"
+  }
+}
