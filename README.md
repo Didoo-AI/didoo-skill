@@ -4,34 +4,24 @@
 
 <h1 align="center">Didoo Skill</h1>
 
-<p align="center">Direct videos with your AI agent — from a brief or reference to a reviewable plan, or from HTML to a finished MP4.</p>
+<h2 align="center">Remake any viral video. Or create one from scratch.</h2>
+
+<p align="center">Keep the structure that works, and make it yours. Didoo Skill gives your coding agent the workflow to remake a video that already works for your product, brand, or story — or to create a new one from a single brief. No shoot, no manual timeline. Use paid video models through Didoo MCP, or render the whole video locally with HTML.</p>
 
 <p align="center">
   <a href="#install"><strong>Install</strong></a> &nbsp;·&nbsp;
-  <a href="#how-it-works"><strong>How it works</strong></a> &nbsp;·&nbsp;
-  <a href="#requirements"><strong>Requirements</strong></a> &nbsp;·&nbsp;
+  <a href="#why-didoo-skill"><strong>Why Didoo</strong></a> &nbsp;·&nbsp;
+  <a href="#what-you-can-make"><strong>What you can make</strong></a> &nbsp;·&nbsp;
+  <a href="#two-production-modes"><strong>Two modes</strong></a> &nbsp;·&nbsp;
   <a href="./README.zh-CN.md"><strong>简体中文</strong></a>
 </p>
 
 <p align="center">
   <a href="https://didoo.ai"><img alt="Didoo AI" src="https://img.shields.io/badge/Website-didoo.ai-098DE2?style=flat-square&amp;logo=googlechrome&amp;logoColor=white"></a>
-  <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2F855A?style=flat-square"></a>
+  <a href="https://didoo.ai/mcp"><img alt="Didoo MCP or local HTML" src="https://img.shields.io/badge/Render-Didoo%20MCP%20or%20local%20HTML-098DE2?style=flat-square"></a>
   <a href="https://agentskills.io"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-compatible-4B5563?style=flat-square"></a>
+  <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2F855A?style=flat-square"></a>
 </p>
-
-## Direct video production with Didoo
-
-Didoo Skill is an Agent Skill for coding agents such as Claude Code, Codex, Cursor, and Gemini CLI. It
-turns a brief, a reference video, or supplied media into a finished video through one of two
-production modes.
-
-| Mode | What you get | Render path |
-| --- | --- | --- |
-| **Plan→MCP** | A `plan.json` for review, materials, and a local record of the delivered segments | Didoo MCP generates the requested segments; the Skill assembles the film locally |
-| **HTML-native** | An HTML project with local media | The bundled renderer uses a system Chromium-based browser and ffmpeg; no plan or MCP render |
-
-In plan→MCP mode, `plan.json` is the content handoff between your agent and Didoo. In HTML-native
-mode, the HTML project and its local assets are the final content source, and no plan is created.
 
 ## Install
 
@@ -42,20 +32,64 @@ Didoo Skill follows the [Agent Skills](https://agentskills.io) layout: `skills/d
 npx skills add elias-didoo/didoo-skill --skill didoo
 ```
 
+- Works with Claude Code, Codex, Cursor, Gemini CLI, and other Agent Skills clients.
 - Add `-g` to install in your user directory rather than in the current project.
-- Use `--agent <name>` to target an Agent Skills client; without it, the installer uses its default
+- Use `--agent <name>` to target a specific client; without it, the installer uses its default
   selection.
 - `npx skills check` reports available updates, and `npx skills update` updates installed Skills.
 - Only `skills/didoo/` is installed. This README and the other root files are repository
   documentation; the Skill carries its own MIT and third-party license files.
 
+## Why Didoo Skill
+
+### Start from a video that already works
+
+Give the Skill a reference video or a link to one. It reads the structure, pacing, and production
+choices that make it work, then rebuilds the piece for your product, brand, voice, and story. Keep
+the method; replace what should be yours.
+
+### Or start from nothing
+
+No reference? Describe the video you want. The Skill builds the production from a single brief.
+
+### Paid models or fully local HTML
+
+Connect Didoo MCP for transcription, optional Brand Kit reads, and paid video-model generation. Or
+choose HTML-native mode: author the video in HTML with local media, then render the MP4 on your own
+machine with Chromium and ffmpeg. No MCP render is required.
+
+### Review before you spend
+
+In plan→MCP mode, the first deliverable is a reviewable `plan.json`. Before a paid call, the Skill
+shows the target, model, resolution, and estimated credits; nothing is generated until you approve.
+Only `didoo_render_create` charges credits.
+
+## What you can make
+
+- **Viral video remakes** — keep the proven structure, pacing, and production choices; replace the
+  product, script, voice, and visuals with yours.
+- **Product ads and promos** — turn a brief into a new spot with generated footage, voice, and a
+  finished cut.
+- **Explainers and demos** — presenter-led or narration-led walkthroughs of products, workflows,
+  and ideas.
+- **Talking-head and UGC-style videos** — one person carrying the argument with natural performance.
+- **Podcast, interview, and street-interview videos** — two-person conversations and on-the-street
+  exchanges.
+- **Ranking, listicle, motion-graphics, and short-drama videos** — comparison boards, typographic
+  sequences, and narrative scenes.
+
 ## Quick start
 
-Ask your agent to plan first from a brief you paste in:
+### Remake a reference
 
-> Use Didoo Skill to plan a 20-second product video from this brief: [paste your brief here].
+> Use Didoo Skill to remake this reference for my product: [paste a video path or link]. Keep its
+> structure and pacing, and use my product and brand details.
 
-Or build a local HTML-native video:
+### Create from a brief
+
+> Use Didoo Skill to create a 20-second product video from this brief: [paste your brief here].
+
+### Render locally
 
 > Use Didoo Skill to make a 20-second HTML-native explainer about our new feature, and render it
 > locally.
@@ -63,20 +97,19 @@ Or build a local HTML-native video:
 You can give the agent a local reference video, images, audio, existing material, or an existing
 `plan.json`.
 
-## How it works
+## Two production modes
 
-### Plan→MCP
+| Mode | What you get | Render path |
+| --- | --- | --- |
+| **Plan→MCP** | A `plan.json` for review, materials, and a local record of the delivered segments | Didoo MCP generates the requested segments; the Skill assembles the film locally |
+| **HTML-native** | An HTML project with local media | The bundled renderer uses a system Chromium-based browser and ffmpeg; no plan or MCP render |
 
-Stage 1 reads the brief, reference, or supplied material, writes `plan.json`, and gathers
-`materials/`; it stops there for your review. Stage 2 sends the full plan, the requested target
-segments, the uploaded material references, and execution settings to Didoo MCP. The service
-validates and renders what was requested; your agent keeps the returned segments and assembles the
-finished film locally.
+**Plan→MCP.** Stage 1 reads the brief, reference, or supplied material and writes `plan.json`; it
+stops for your review. Stage 2 sends the full plan and the segments you need to Didoo MCP. Your
+agent keeps the returned segments and assembles the final film locally.
 
-### HTML-native
-
-Your agent authors an HTML project and uses local media. The Skill's renderer runs a system
-Chromium-based browser and ffmpeg to produce the MP4. This mode creates no plan and does not
+**HTML-native.** Your agent authors an HTML project with local media. The bundled renderer produces
+the MP4 with a system Chromium-based browser and ffmpeg. This path creates no plan and does not
 request an MCP render.
 
 ## Requirements

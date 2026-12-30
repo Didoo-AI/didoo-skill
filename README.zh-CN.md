@@ -4,33 +4,24 @@
 
 <h1 align="center">Didoo Skill</h1>
 
-<p align="center">用你的 AI agent 直接做视频——从需求或参考片生成可审阅的 plan，或从 HTML 在本地渲染成片。</p>
+<h2 align="center">复刻任意爆款视频。或者，从零开始创作。</h2>
+
+<p align="center">保留让它奏效的结构，换成你的内容。Didoo Skill 给编程 agent 一套完整工作流：把一条已经跑通的视频复刻成你的产品、品牌或故事，也可以只凭一段需求从零创作。不用拍摄，也不用手动拖时间线。你可以通过 Didoo MCP 调用付费视频模型，也可以完全在本地用 HTML 渲染成片。</p>
 
 <p align="center">
   <a href="#install"><strong>安装</strong></a> &nbsp;·&nbsp;
-  <a href="#how-it-works"><strong>工作方式</strong></a> &nbsp;·&nbsp;
-  <a href="#requirements"><strong>环境要求</strong></a> &nbsp;·&nbsp;
+  <a href="#why-didoo-skill"><strong>为什么选 Didoo</strong></a> &nbsp;·&nbsp;
+  <a href="#what-you-can-make"><strong>能做什么</strong></a> &nbsp;·&nbsp;
+  <a href="#two-production-modes"><strong>两种生产方式</strong></a> &nbsp;·&nbsp;
   <a href="./README.md"><strong>English</strong></a>
 </p>
 
 <p align="center">
   <a href="https://didoo.ai"><img alt="Didoo AI" src="https://img.shields.io/badge/Website-didoo.ai-098DE2?style=flat-square&amp;logo=googlechrome&amp;logoColor=white"></a>
-  <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2F855A?style=flat-square"></a>
+  <a href="https://didoo.ai/mcp"><img alt="Didoo MCP or local HTML" src="https://img.shields.io/badge/Render-Didoo%20MCP%20or%20local%20HTML-098DE2?style=flat-square"></a>
   <a href="https://agentskills.io"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-compatible-4B5563?style=flat-square"></a>
+  <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2F855A?style=flat-square"></a>
 </p>
-
-## 用 Didoo 直接在 agent 里做视频
-
-Didoo Skill 是给 Claude Code、Codex、Cursor、Gemini CLI 等编程 agent 用的 Agent Skill。它把需求、
-参考片或用户提供的素材，通过两种生产模式之一做成完整视频。
-
-| 模式 | 产出 | 渲染路径 |
-| --- | --- | --- |
-| **Plan→MCP** | 可供审阅的 `plan.json`、素材，以及本地交付段记录 | Didoo MCP 生成请求的段，Skill 在本地拼装成片 |
-| **HTML 原生** | 带本地素材的 HTML 项目 | Skill 自带渲染器使用系统 Chromium 内核浏览器和 ffmpeg；不产生 plan，也不经 MCP 渲染 |
-
-在 plan→MCP 模式里，`plan.json` 是你的 agent 与 Didoo 之间的内容交接文件；在 HTML 原生模式里，
-HTML 项目及其本地素材就是最终内容源，不会创建 plan。
 
 <a id="install"></a>
 
@@ -43,40 +34,78 @@ Didoo Skill 采用 [Agent Skills](https://agentskills.io) 目录结构：`skills
 npx skills add elias-didoo/didoo-skill --skill didoo
 ```
 
+- 支持 Claude Code、Codex、Cursor、Gemini CLI 和其他 Agent Skills 客户端。
 - 加 `-g` 可安装到用户目录，而不是当前项目。
-- 用 `--agent <name>` 指定 Agent Skills 客户端；不指定时由安装器按默认选择。
+- 用 `--agent <name>` 指定客户端；不指定时由安装器按默认选择。
 - `npx skills check` 查看可用更新，`npx skills update` 更新已安装的 Skill。
 - 只安装 `skills/didoo/`。本 README 和其他根目录文件都是仓库文档；Skill 自己带有 MIT 和
   第三方许可证文件。
 
+<a id="why-didoo-skill"></a>
+
+## 为什么选 Didoo Skill
+
+### 从一条已经跑通的视频开始
+
+给它一条参考视频或链接。它读出结构、节奏和制作选择，再为你的产品、品牌、声音和故事重建这条
+片子。保留奏效的手法，换掉应该属于你的部分。
+
+### 或者，从零开始
+
+没有参考片？描述你想要的视频。Skill 从一段需求开始构建。
+
+### 付费模型，或完全本地 HTML
+
+连接 Didoo MCP，使用转录、可选的 Brand Kit 读取和付费视频模型生成。或者选择 HTML 原生模式：
+用 HTML 和本地素材编写视频，再在自己机器上用 Chromium 和 ffmpeg 渲染 MP4。不需要 MCP 渲染。
+
+### 先看方案和报价，再确认生成
+
+在 plan→MCP 模式中，第一份产出是可审阅的 `plan.json`。调用付费工具前，Skill 会展示目标、
+模型、分辨率和估算积分；你确认后才会生成。只有 `didoo_render_create` 会扣积分。
+
+<a id="what-you-can-make"></a>
+
+## 能做什么
+
+- **爆款视频复刻**——保留经过验证的结构、节奏和制作选择；换成你的产品、脚本、声音和画面。
+- **产品广告与推广片**——把一段需求做成新片，使用生成的画面、声音和完整成片。
+- **讲解与演示**——由主持人出镜或旁白主导，讲清产品、流程和想法。
+- **口播与 UGC 风格视频**——由一个人用自然的表演把观点讲出来。
+- **播客、访谈与街头采访**——双人对话和街头交流。
+- **榜单、动态图形与短剧**——对照板、字卡与动效，以及叙事场景。
+
 ## 快速开始
 
-先粘贴你的需求，让 agent 制定方案：
+### 复刻一条参考视频
 
-> 用 Didoo Skill，根据这份需求准备一条 20 秒产品视频的 plan：[粘贴你的需求]。
+> 用 Didoo Skill 把这条参考视频复刻成我的产品视频：[粘贴视频路径或链接]。保留它的结构和
+> 节奏，并使用我的产品和品牌信息。
 
-或者做一条本地 HTML 原生视频：
+### 从一段需求开始
 
-> 用 Didoo Skill 做一条 20 秒、主题是这次新功能的 HTML 原生讲解视频，并在本地渲染。
+> 用 Didoo Skill，根据这份需求做一条 20 秒产品视频：[粘贴你的需求]。
 
-你可以给 agent 本地参考片、图片、音频、已有素材，或已有的 `plan.json`。
+### 本地渲染
 
-<a id="how-it-works"></a>
+> 用 Didoo Skill 做一条 20 秒、介绍这次新功能的 HTML 原生讲解视频，并在本地渲染。
 
-## 工作方式
+你可以给 agent 本地参考视频、图片、音频、已有素材，或已有的 `plan.json`。
 
-### Plan→MCP
+<a id="two-production-modes"></a>
 
-阶段一读取需求、参考片或提供的素材，写出 `plan.json` 并收集 `materials/`，然后停下等你审阅。
-阶段二把完整 plan、请求的目标段、上传后的素材引用和执行配置发给 Didoo MCP。服务按请求校验并渲染，
-你的 agent 保存返回的段并在本地拼装成片。
+## 两种生产方式
 
-### HTML 原生
+| 模式 | 产出 | 渲染路径 |
+| --- | --- | --- |
+| **Plan→MCP** | 可审阅的 `plan.json`、素材，以及本地交付段记录 | Didoo MCP 生成请求的段，Skill 在本地拼装成片 |
+| **HTML 原生** | 带本地素材的 HTML 项目 | 自带渲染器使用系统 Chromium 内核浏览器和 ffmpeg；不产生 plan，也不发起 MCP 渲染 |
 
-agent 编写 HTML 项目并使用本地素材。Skill 的渲染器使用系统 Chromium 内核浏览器和 ffmpeg 生成
-MP4。这个模式不创建 plan，也不发起 MCP 渲染。
+**Plan→MCP。** 阶段一读取需求、参考片或提供的素材，写出 `plan.json` 后停下等你审阅。阶段二
+把完整 plan 和需要的目标段发给 Didoo MCP。你的 agent 保存返回的段，并在本地拼装成片。
 
-<a id="requirements"></a>
+**HTML 原生。** agent 用本地素材编写 HTML 项目，自带渲染器使用系统 Chromium 内核浏览器和
+ffmpeg 生成 MP4。这个模式不创建 plan，也不发起 MCP 渲染。
 
 ## 环境要求
 
