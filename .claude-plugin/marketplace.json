@@ -2,7 +2,8 @@
   "name": "didoo-ai",
   "description": "Didoo AI plugins for coding agents.",
   "owner": {
-    "name": "Didoo AI"
+    "name": "Didoo AI",
+    "url": "https://didoo.ai"
   },
   "plugins": [
     {

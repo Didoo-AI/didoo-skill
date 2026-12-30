@@ -54,9 +54,12 @@ Inside Claude Code, install the Skill and its Didoo MCP connection together:
 /plugin install didoo@didoo-ai
 ```
 
-The plugin registers the Didoo MCP server through its bundled `.mcp.json`; complete OAuth the first
-time Claude Code prompts. The `npx skills add` path installs the Skill only, so users on other
-agents connect Didoo MCP separately at <https://didoo.ai/mcp>.
+The plugin registers the Didoo MCP server through its bundled `.mcp.json`. Complete the OAuth
+sign-in the first time Claude Code asks. The `npx skills add` path installs the Skill only, so if
+you use that path, connect Didoo MCP separately at <https://didoo.ai/mcp>.
+
+To update the plugin later, run `claude plugin update didoo@didoo-ai` in a shell. The new version
+loads in your next session, or after `/reload-plugins`.
 
 ## Why Didoo Skill
 
@@ -171,8 +174,9 @@ Yes. Start with a brief and no reference; the Skill builds the production from t
 
 ### Do I need Didoo MCP?
 
-Only for plan→MCP mode. The HTML-native mode works without MCP. The Claude Code plugin bundles the
-Didoo MCP registration; other clients connect it separately through <https://didoo.ai/mcp>.
+Only for plan→MCP mode. The HTML-native mode works without MCP. The Claude Code plugin includes the
+Didoo MCP registration; if you install the Skill another way, connect Didoo MCP separately at
+<https://didoo.ai/mcp>.
 
 ### Can I render locally without paid models?
 
@@ -202,7 +206,7 @@ third-party notices.
 | `skills/didoo/scripts/html-render/` | The bundled HTML-native renderer |
 
 Only the contents of `skills/didoo/` are installed by the Agent Skills CLI. The Claude Code plugin
-also loads the Skill, its manifest, and `.mcp.json`.
+also loads the Skill, the plugin manifest, and `.mcp.json`.
 
 ## License
 

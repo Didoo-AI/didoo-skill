@@ -46,7 +46,7 @@ npx skills add Didoo-AI/didoo-skill --skill didoo
 
 ### Claude Code 插件
 
-在 Claude Code 里，把 Skill 和 Didoo MCP 连接一起安装：
+在 Claude Code 里，插件会同时加载 Skill 并注册 Didoo MCP 连接：
 
 ```text
 /plugin marketplace add Didoo-AI/didoo-skill
@@ -54,7 +54,9 @@ npx skills add Didoo-AI/didoo-skill --skill didoo
 ```
 
 插件通过自带的 `.mcp.json` 注册 Didoo MCP 服务器；首次使用时按 Claude Code 提示完成 OAuth。
-`npx skills add` 只安装 Skill，所以其他客户端仍需在 <https://didoo.ai/mcp> 单独连接 Didoo MCP。
+如果使用 `npx skills add`，它只安装 Skill，Didoo MCP 仍需在 <https://didoo.ai/mcp> 单独连接。
+
+之后要更新插件，可在终端运行 `claude plugin update didoo@didoo-ai`；新版本在下次会话生效，或在当前会话运行 `/reload-plugins`。
 
 <a id="why-didoo-skill"></a>
 
@@ -159,8 +161,8 @@ Didoo Skill 是面向编程 agent 的开源 Agent Skill。它把参考视频复�
 
 ### 一定要用 Didoo MCP 吗？
 
-只有 plan→MCP 模式需要。HTML 原生模式不依赖 MCP。Claude Code 插件已经带有 Didoo MCP 注册，
-其他客户端需要通过 <https://didoo.ai/mcp> 单独连接。
+只有 plan→MCP 模式需要。HTML 原生模式不依赖 MCP。Claude Code 插件已经带有 Didoo MCP 注册；
+用其他方式安装 Skill 时，需要通过 <https://didoo.ai/mcp> 单独连接。
 
 ### 不调用付费模型也能渲染吗？
 
