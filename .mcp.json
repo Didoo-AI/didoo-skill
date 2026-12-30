@@ -2,7 +2,7 @@
   "mcpServers": {
     "didoo": {
       "type": "http",
-      "url": "https://mcp.didoo.ai/mcp"
+      "url": "https://mcp.didoo.ai"
     }
   }
 }
