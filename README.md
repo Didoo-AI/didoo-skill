@@ -46,14 +46,14 @@ npx skills add elias-didoo/didoo-skill --skill didoo
 - Use `--agent <name>` to target an Agent Skills client; without it, the installer uses its default
   selection.
 - `npx skills check` reports available updates, and `npx skills update` updates installed Skills.
-- Only `skills/didoo/` is installed. This README, the license, and the other root files are
-  repository documentation.
+- Only `skills/didoo/` is installed. This README and the other root files are repository
+  documentation; the Skill carries its own MIT and third-party license files.
 
 ## Quick start
 
-Ask your agent to plan first:
+Ask your agent to plan first from a brief you paste in:
 
-> Use Didoo Skill. Read `./brief.md` and prepare a 20-second product video plan for me to review.
+> Use Didoo Skill to plan a 20-second product video from this brief: [paste your brief here].
 
 Or build a local HTML-native video:
 

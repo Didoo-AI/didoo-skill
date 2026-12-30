@@ -46,13 +46,14 @@ npx skills add elias-didoo/didoo-skill --skill didoo
 - 加 `-g` 可安装到用户目录，而不是当前项目。
 - 用 `--agent <name>` 指定 Agent Skills 客户端；不指定时由安装器按默认选择。
 - `npx skills check` 查看可用更新，`npx skills update` 更新已安装的 Skill。
-- 只安装 `skills/didoo/`。本 README、许可证和其他根目录文件都是仓库文档。
+- 只安装 `skills/didoo/`。本 README 和其他根目录文件都是仓库文档；Skill 自己带有 MIT 和
+  第三方许可证文件。
 
 ## 快速开始
 
-先让 agent 制定方案：
+先粘贴你的需求，让 agent 制定方案：
 
-> 用 Didoo Skill。读 `./brief.md`，准备一份 20 秒产品视频的 plan 给我审阅。
+> 用 Didoo Skill，根据这份需求准备一条 20 秒产品视频的 plan：[粘贴你的需求]。
 
 或者做一条本地 HTML 原生视频：
 
