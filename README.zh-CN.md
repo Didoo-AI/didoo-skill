@@ -6,7 +6,7 @@
 
 <h2 align="center">复刻任意爆款视频。或者，从零开始创作。</h2>
 
-<p align="center">保留让它奏效的结构，换成你的内容。Didoo Skill 给编程 agent 一套完整工作流：把一条已经跑通的视频复刻成你的产品、品牌或故事，也可以只凭一段需求从零创作。不用拍摄，也不用手动拖时间线。你可以通过 Didoo MCP 调用付费视频模型，也可以完全在本地用 HTML 渲染成片。</p>
+<p align="center">Didoo Skill 是面向编程 agent 的开源 Agent Skill。保留让它奏效的结构，换成你的内容：把一条已经跑通的视频复刻成你的产品、品牌或故事，也可以只凭一段需求从零创作。不用拍摄，也不用手动拖时间线。你可以通过 Didoo MCP 调用付费视频模型，也可以完全在本地用 HTML 渲染成片。</p>
 
 <p align="center">
   <a href="#install"><strong>安装</strong></a> &nbsp;·&nbsp;
@@ -27,6 +27,10 @@
 
 ## 安装
 
+用 Agent Skills CLI 安装 Skill，或在 Claude Code 里用插件把 Didoo MCP 也一起注册。
+
+### Agent Skills CLI
+
 Didoo Skill 采用 [Agent Skills](https://agentskills.io) 目录结构：`skills/didoo/` 里是
 `SKILL.md`、它的 references 和 scripts。
 
@@ -38,8 +42,19 @@ npx skills add Didoo-AI/didoo-skill --skill didoo
 - 加 `-g` 可安装到用户目录，而不是当前项目。
 - 用 `--agent <name>` 指定客户端；不指定时由安装器按默认选择。
 - `npx skills check` 查看可用更新，`npx skills update` 更新已安装的 Skill。
-- 只安装 `skills/didoo/`。本 README 和其他根目录文件都是仓库文档；Skill 自己带有 MIT 和
-  第三方许可证文件。
+- Agent Skills CLI 只安装 `skills/didoo/`。Skill 自己带有 MIT 和第三方许可证文件。
+
+### Claude Code 插件
+
+在 Claude Code 里，把 Skill 和 Didoo MCP 连接一起安装：
+
+```text
+/plugin marketplace add Didoo-AI/didoo-skill
+/plugin install didoo@didoo-ai
+```
+
+插件通过自带的 `.mcp.json` 注册 Didoo MCP 服务器；首次使用时按 Claude Code 提示完成 OAuth。
+`npx skills add` 只安装 Skill，所以其他客户端仍需在 <https://didoo.ai/mcp> 单独连接 Didoo MCP。
 
 <a id="why-didoo-skill"></a>
 
@@ -116,8 +131,8 @@ ffmpeg 生成 MP4。这个模式不创建 plan，也不发起 MCP 渲染。
   Skill 不会下载或安装浏览器。
 - 用于渲染和拼装的可写本地工作目录。
 
-按 <https://didoo.ai/mcp> 中当前 agent 的说明连接 Didoo MCP。Skill 不保存凭据，也不安装产品
-CLI，不需要本地 Runtime Profile。
+按 <https://didoo.ai/mcp> 中当前 agent 的说明连接 Didoo MCP；Claude Code 插件已经注册了服务器。
+Skill 不保存凭据，也不安装产品 CLI，不需要本地 Runtime Profile。
 
 ## 费用与授权
 
@@ -126,17 +141,55 @@ CLI，不需要本地 Runtime Profile。
 
 如果 Didoo MCP 不可用，转录会按缺口记录，阶段二会说明阻塞并停下；Skill 不会回退到产品 CLI。
 
+## 常见问题
+
+### Didoo Skill 是什么？
+
+Didoo Skill 是面向编程 agent 的开源 Agent Skill。它把参考视频复刻成你的内容，或根据需求从零
+创作，再通过 Didoo MCP 或本地 HTML 渲染。
+
+### 能复刻爆款视频吗？
+
+能。给它参考视频文件或链接，它会读出结构、节奏和制作选择，再为你的产品、品牌、声音和故事
+重建视频。付费渲染前可以先审阅 plan。
+
+### 能从零开始做视频吗？
+
+能。不给参考片，只提供一段需求，Skill 会从需求开始构建。
+
+### 一定要用 Didoo MCP 吗？
+
+只有 plan→MCP 模式需要。HTML 原生模式不依赖 MCP。Claude Code 插件已经带有 Didoo MCP 注册，
+其他客户端需要通过 <https://didoo.ai/mcp> 单独连接。
+
+### 不调用付费模型也能渲染吗？
+
+能。HTML 原生模式用本机 Chromium 内核浏览器和 ffmpeg 渲染，不调用付费视频模型。Skill 采用
+MIT 许可；Didoo MCP 的使用受 Didoo 条款约束。
+
+### 支持哪些 agent？
+
+任何能读取 Skill 并运行其 Node.js 脚本的 Agent Skills 客户端，包括 Claude Code、Codex、
+Cursor、Gemini CLI 和 WorkBuddy。
+
+### Didoo Skill 是开源的吗？
+
+是。Skill 采用 MIT 许可，CMU Pronouncing Dictionary 数据采用 ISC 许可；见第三方声明。
+
 ## 仓库结构
 
 | 路径 | 内容 |
 | --- | --- |
+| `.claude-plugin/` | Claude Code 插件清单和自托管 marketplace 元数据 |
+| `.mcp.json` | Claude Code 插件使用的 Didoo MCP 服务器注册 |
 | `skills/didoo/SKILL.md` | 入口：模式选择和生产协议 |
 | `skills/didoo/references/creation/` | plan 创建、参考片解读、素材体检、时长、取值表和本地拼装 |
 | `skills/didoo/references/html/` | HTML 原生场景、素材、质量规则和一个最小示例 |
 | `skills/didoo/references/playbooks/` | 体裁和技法 |
 | `skills/didoo/scripts/html-render/` | Skill 自带的 HTML 原生渲染器 |
 
-Agent Skills CLI 只会安装 `skills/didoo/` 里的内容。
+Agent Skills CLI 只会安装 `skills/didoo/` 里的内容。Claude Code 插件还会加载 Skill、插件清单和
+`.mcp.json`。
 
 ## 许可证
 

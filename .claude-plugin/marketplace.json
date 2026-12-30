@@ -1,0 +1,14 @@
+{
+  "name": "didoo-ai",
+  "description": "Didoo AI plugins for coding agents.",
+  "owner": {
+    "name": "Didoo AI"
+  },
+  "plugins": [
+    {
+      "name": "didoo",
+      "source": "./",
+      "description": "Remake viral videos or create original videos with Didoo, using Didoo MCP or local HTML rendering."
+    }
+  ]
+}

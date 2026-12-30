@@ -1,0 +1,25 @@
+{
+  "name": "didoo",
+  "displayName": "Didoo Skill",
+  "description": "Remake viral videos or create original videos with Didoo. Installs the Didoo Skill and registers the Didoo MCP server.",
+  "author": {
+    "name": "Didoo AI",
+    "url": "https://didoo.ai"
+  },
+  "homepage": "https://didoo.ai",
+  "repository": "https://github.com/Didoo-AI/didoo-skill",
+  "license": "MIT",
+  "keywords": [
+    "agent-skill",
+    "ai-video",
+    "viral-video",
+    "video-remake",
+    "mcp",
+    "html-video"
+  ],
+  "icon": "./assets/logo-512.png",
+  "documentationUrl": "https://github.com/Didoo-AI/didoo-skill#readme",
+  "supportUrl": "https://github.com/Didoo-AI/didoo-skill/issues",
+  "privacyPolicyUrl": "https://didoo.ai/privacy",
+  "termsOfServiceUrl": "https://didoo.ai/terms"
+}

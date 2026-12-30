@@ -6,7 +6,7 @@
 
 <h2 align="center">Remake any viral video. Or create one from scratch.</h2>
 
-<p align="center">Keep the structure that works, and make it yours. Didoo Skill gives your coding agent the workflow to remake a video that already works for your product, brand, or story — or to create a new one from a single brief. No shoot, no manual timeline. Use paid video models through Didoo MCP, or render the whole video locally with HTML.</p>
+<p align="center">Didoo Skill is an open-source Agent Skill for coding agents. Keep the structure that works and make it yours: remake a video that already works for your product, brand, or story — or create a new one from a single brief. No shoot, no manual timeline. Use paid video models through Didoo MCP, or render the whole video locally with HTML.</p>
 
 <p align="center">
   <a href="#install"><strong>Install</strong></a> &nbsp;·&nbsp;
@@ -25,6 +25,11 @@
 
 ## Install
 
+Install the Skill with the Agent Skills CLI, or use the Claude Code plugin to also register Didoo
+MCP.
+
+### Agent Skills CLI
+
 Didoo Skill follows the [Agent Skills](https://agentskills.io) layout: `skills/didoo/` contains
 `SKILL.md`, its references, and its scripts.
 
@@ -37,8 +42,21 @@ npx skills add Didoo-AI/didoo-skill --skill didoo
 - Use `--agent <name>` to target a specific client; without it, the installer uses its default
   selection.
 - `npx skills check` reports available updates, and `npx skills update` updates installed Skills.
-- Only `skills/didoo/` is installed. This README and the other root files are repository
-  documentation; the Skill carries its own MIT and third-party license files.
+- The Agent Skills CLI installs only `skills/didoo/`. The Skill carries its own MIT and third-party
+  license files.
+
+### Claude Code plugin
+
+Inside Claude Code, install the Skill and its Didoo MCP connection together:
+
+```text
+/plugin marketplace add Didoo-AI/didoo-skill
+/plugin install didoo@didoo-ai
+```
+
+The plugin registers the Didoo MCP server through its bundled `.mcp.json`; complete OAuth the first
+time Claude Code prompts. The `npx skills add` path installs the Skill only, so users on other
+agents connect Didoo MCP separately at <https://didoo.ai/mcp>.
 
 ## Why Didoo Skill
 
@@ -121,8 +139,9 @@ request an MCP render.
   The Skill does not download or install a browser.
 - A writable local working directory for rendering and assembly.
 
-Connect Didoo MCP with the per-agent setup at <https://didoo.ai/mcp>. The Skill does not store
-credentials. It does not install a product CLI or require a local Runtime Profile.
+Connect Didoo MCP with the per-agent setup at <https://didoo.ai/mcp>; the Claude Code plugin already
+registers the server. The Skill does not store credentials. It does not install a product CLI or
+require a local Runtime Profile.
 
 ## Cost and approval
 
@@ -133,17 +152,57 @@ then waits for your explicit approval.
 If Didoo MCP is unavailable, transcription is recorded as a gap and stage 2 stops with the block
 explained. The Skill does not fall back to a product CLI.
 
+## FAQ
+
+### What is Didoo Skill?
+
+Didoo Skill is an open-source Agent Skill for coding agents. It remakes a reference video or creates
+a new one from a brief, then renders through Didoo MCP or locally with HTML.
+
+### Can it remake a viral video?
+
+Yes. Give the Skill a reference file or link; it reads the structure, pacing, and production choices
+and rebuilds the video for your product, brand, voice, and story. You can review the plan before any
+paid render.
+
+### Can I create a video from scratch?
+
+Yes. Start with a brief and no reference; the Skill builds the production from that description.
+
+### Do I need Didoo MCP?
+
+Only for plan→MCP mode. The HTML-native mode works without MCP. The Claude Code plugin bundles the
+Didoo MCP registration; other clients connect it separately through <https://didoo.ai/mcp>.
+
+### Can I render locally without paid models?
+
+Yes. HTML-native mode renders with a local Chromium-based browser and ffmpeg and makes no paid
+video-model call. The Skill is MIT licensed; Didoo MCP usage follows Didoo's terms.
+
+### Which agents can use Didoo Skill?
+
+Any Agent Skills client that can read the Skill and run its Node.js scripts, including Claude Code,
+Codex, Cursor, Gemini CLI, and WorkBuddy.
+
+### Is Didoo Skill open source?
+
+Yes. The Skill is MIT licensed. The CMU Pronouncing Dictionary data is ISC licensed; see the
+third-party notices.
+
 ## Repository layout
 
 | Path | What it is |
 | --- | --- |
+| `.claude-plugin/` | Claude Code plugin manifest and self-hosted marketplace metadata |
+| `.mcp.json` | Didoo MCP server registration for the Claude Code plugin |
 | `skills/didoo/SKILL.md` | The entry point: mode selection and the production protocol |
 | `skills/didoo/references/creation/` | Plan creation, reference reading, material checks, timing, plan values, and local assembly |
 | `skills/didoo/references/html/` | HTML-native scenes, assets, quality rules, and a minimal example |
 | `skills/didoo/references/playbooks/` | Formats and craft guidance |
 | `skills/didoo/scripts/html-render/` | The bundled HTML-native renderer |
 
-Only the contents of `skills/didoo/` are installed by the Agent Skills CLI.
+Only the contents of `skills/didoo/` are installed by the Agent Skills CLI. The Claude Code plugin
+also loads the Skill, its manifest, and `.mcp.json`.
 
 ## License
 
