@@ -60,10 +60,11 @@ new take does.
 The model and resolution are the user's choices. Use the model's displayed name from the public
 pricing page's "What each video model costs" section at <https://didoo.ai/pricing>; the service resolves
 that name. Read the current published rate and estimate from the target's planned seconds. If the page
-is unavailable or the length is uncertain, say so and do not present a number as a quote. The agent may
-recommend a model but does not choose it for the user. Resolution is the plan's `meta.resolution`. If
-the user chooses another resolution, change the plan and revalidate before the request; existing
-segment and group units no longer match.
+is unavailable or the length is uncertain, say so and do not present a number as a quote. When the
+user has not chosen a model, recommend one from the models currently offered at the plan's resolution,
+based on the piece's style, requirements and current rates; the user still chooses. Resolution is the
+plan's `meta.resolution`. If the user chooses another resolution, change the plan and revalidate before
+the request; existing segment and group units no longer match.
 
 ## Upload the materials
 
