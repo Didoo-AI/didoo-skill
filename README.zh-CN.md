@@ -48,7 +48,7 @@
 
 ### Agent Skills CLI
 
-Didoo Skill 采用 [Agent Skills](https://agentskills.io) 目录结构：`skills/didoo/` 里是
+Didoo Skill 采用 [Agent Skills](https://agentskills.io) 目录结构：`skills/viral-video-remake/` 里是
 `SKILL.md`、它的 references 和 scripts。
 
 ```bash
@@ -60,7 +60,7 @@ npx skills add Didoo-AI/didoo-skill
 - 加 `-g` 可安装到用户目录，而不是当前项目。
 - 用 `--agent <name>` 指定客户端；不指定时由安装器按默认选择。
 - `npx skills check` 查看可用更新，`npx skills update` 更新已安装的 Skill。
-- Agent Skills CLI 只安装 `skills/didoo/`。要同时连接 Didoo MCP，使用下方的原生插件，或在
+- Agent Skills CLI 只安装 `skills/viral-video-remake/`。要同时连接 Didoo MCP，使用下方的原生插件，或在
   <https://didoo.ai/mcp> 配置服务器。Skill 自己带有 MIT 和第三方许可证文件。
 
 ### 原生插件
@@ -203,13 +203,13 @@ Cursor、Gemini CLI、Grok Build 和 WorkBuddy。
 | `.grok-plugin/` | Grok Build 插件清单和自托管 marketplace 元数据 |
 | `.mcp.json` | 原生插件使用的 Didoo MCP 服务器注册 |
 | `lhm.plugin.json` | LobeHub Marketplace 的 MCP 条目清单 |
-| `skills/didoo/SKILL.md` | 入口：模式选择和生产协议 |
-| `skills/didoo/references/creation/` | plan 创建、参考片解读、素材体检、时长、取值表和本地拼装 |
-| `skills/didoo/references/html/` | HTML 原生场景、素材、质量规则和一个最小示例 |
-| `skills/didoo/references/playbooks/` | 体裁和技法 |
-| `skills/didoo/scripts/html-render/` | Skill 自带的 HTML 原生渲染器 |
+| `skills/viral-video-remake/SKILL.md` | 入口：模式选择和生产协议 |
+| `skills/viral-video-remake/references/creation/` | plan 创建、参考片解读、素材体检、时长、取值表和本地拼装 |
+| `skills/viral-video-remake/references/html/` | HTML 原生场景、素材、质量规则和一个最小示例 |
+| `skills/viral-video-remake/references/playbooks/` | 体裁和技法 |
+| `skills/viral-video-remake/scripts/html-render/` | Skill 自带的 HTML 原生渲染器 |
 
-Agent Skills CLI 只会安装 `skills/didoo/` 里的内容。原生插件还会加载 Skill 和 `.mcp.json`。
+Agent Skills CLI 只会安装 `skills/viral-video-remake/` 里的内容。原生插件还会加载 Skill 和 `.mcp.json`。
 
 ## 许可证
 
@@ -217,4 +217,4 @@ Didoo Skill 采用 [MIT License](./LICENSE) 发布。Copyright (c) 2026 Didoo AI
 
 Skill 通过 `cmu-pronouncing-dictionary` 包包含 CMU Pronouncing Dictionary 数据，该数据采用
 ISC License；见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) 和
-`skills/didoo/references/creation/` 里的许可证文本。Didoo MCP 与第三方模型服务的使用受各自条款约束。
+`skills/viral-video-remake/references/creation/` 里的许可证文本。Didoo MCP 与第三方模型服务的使用受各自条款约束。

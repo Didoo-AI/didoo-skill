@@ -53,7 +53,7 @@ plugin to also register Didoo MCP.
 
 ### Agent Skills CLI
 
-Didoo Skill follows the [Agent Skills](https://agentskills.io) layout: `skills/didoo/` contains
+Didoo Skill follows the [Agent Skills](https://agentskills.io) layout: `skills/viral-video-remake/` contains
 `SKILL.md`, its references, and its scripts.
 
 ```bash
@@ -67,7 +67,7 @@ npx skills add Didoo-AI/didoo-skill
 - Use `--agent <name>` to target a specific client; without it, the installer uses its default
   selection.
 - `npx skills check` reports available updates, and `npx skills update` updates installed Skills.
-- The Agent Skills CLI installs only `skills/didoo/`. To connect Didoo MCP as well, use a native
+- The Agent Skills CLI installs only `skills/viral-video-remake/`. To connect Didoo MCP as well, use a native
   plugin below or set up the server at <https://didoo.ai/mcp>. The Skill carries its own MIT and
   third-party license files.
 
@@ -229,13 +229,13 @@ third-party notices.
 | `.grok-plugin/` | Grok Build plugin manifest and self-hosted marketplace metadata |
 | `.mcp.json` | Didoo MCP server registration for the native plugins |
 | `lhm.plugin.json` | LobeHub Marketplace MCP listing manifest |
-| `skills/didoo/SKILL.md` | The entry point: mode selection and the production protocol |
-| `skills/didoo/references/creation/` | Plan creation, reference reading, material checks, timing, plan values, and local assembly |
-| `skills/didoo/references/html/` | HTML-native scenes, assets, quality rules, and a minimal example |
-| `skills/didoo/references/playbooks/` | Formats and craft guidance |
-| `skills/didoo/scripts/html-render/` | The bundled HTML-native renderer |
+| `skills/viral-video-remake/SKILL.md` | The entry point: mode selection and the production protocol |
+| `skills/viral-video-remake/references/creation/` | Plan creation, reference reading, material checks, timing, plan values, and local assembly |
+| `skills/viral-video-remake/references/html/` | HTML-native scenes, assets, quality rules, and a minimal example |
+| `skills/viral-video-remake/references/playbooks/` | Formats and craft guidance |
+| `skills/viral-video-remake/scripts/html-render/` | The bundled HTML-native renderer |
 
-Only the contents of `skills/didoo/` are installed by the Agent Skills CLI. The native plugins also
+Only the contents of `skills/viral-video-remake/` are installed by the Agent Skills CLI. The native plugins also
 load the Skill and `.mcp.json`.
 
 ## License
@@ -244,5 +244,5 @@ Didoo Skill is released under the [MIT License](./LICENSE). Copyright (c) 2026 D
 
 The Skill includes CMU Pronouncing Dictionary data via the `cmu-pronouncing-dictionary` package,
 distributed under the ISC License; see [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) and the
-license text under `skills/didoo/references/creation/`. Use of Didoo MCP and third-party model
+license text under `skills/viral-video-remake/references/creation/`. Use of Didoo MCP and third-party model
 services is governed by their own terms.
