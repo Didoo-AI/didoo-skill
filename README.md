@@ -221,6 +221,7 @@ third-party notices.
 | `.codex-plugin/` | Codex plugin manifest |
 | `.grok-plugin/` | Grok Build plugin manifest and self-hosted marketplace metadata |
 | `.mcp.json` | Didoo MCP server registration for the native plugins |
+| `lhm.plugin.json` | LobeHub Marketplace MCP listing manifest |
 | `skills/didoo/SKILL.md` | The entry point: mode selection and the production protocol |
 | `skills/didoo/references/creation/` | Plan creation, reference reading, material checks, timing, plan values, and local assembly |
 | `skills/didoo/references/html/` | HTML-native scenes, assets, quality rules, and a minimal example |

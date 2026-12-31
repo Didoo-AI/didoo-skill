@@ -198,6 +198,7 @@ Cursor、Gemini CLI、Grok Build 和 WorkBuddy。
 | `.codex-plugin/` | Codex 插件清单 |
 | `.grok-plugin/` | Grok Build 插件清单和自托管 marketplace 元数据 |
 | `.mcp.json` | 原生插件使用的 Didoo MCP 服务器注册 |
+| `lhm.plugin.json` | LobeHub Marketplace 的 MCP 条目清单 |
 | `skills/didoo/SKILL.md` | 入口：模式选择和生产协议 |
 | `skills/didoo/references/creation/` | plan 创建、参考片解读、素材体检、时长、取值表和本地拼装 |
 | `skills/didoo/references/html/` | HTML 原生场景、素材、质量规则和一个最小示例 |
