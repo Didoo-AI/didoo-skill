@@ -177,8 +177,12 @@ Didoo MCP 注册；用其他方式安装 Skill 时，需要通过 <https://didoo
 
 ### 不调用付费模型也能渲染吗？
 
-能。HTML 原生模式用本机 Chromium 内核浏览器和 ffmpeg 渲染，不调用付费视频模型。Skill 采用
-MIT 许可；Didoo MCP 的使用受 Didoo 条款约束。
+能。HTML 原生模式用本机 Chromium 内核浏览器和 ffmpeg 渲染，不调用付费视频模型。
+
+### Didoo MCP 会接收哪些数据？
+
+Didoo MCP 是远程服务。plan→MCP 模式会把选作转录的参考媒体，以及生成所需的 plan、目标段、点名的媒体
+文件和渲染设置发送给 Didoo。Didoo 对这些内容的处理见其[隐私政策](https://didoo.ai/privacy)和[服务条款](https://didoo.ai/terms)。
 
 ### 支持哪些 agent？
 

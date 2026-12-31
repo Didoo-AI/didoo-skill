@@ -200,7 +200,14 @@ Didoo MCP separately at <https://didoo.ai/mcp>.
 ### Can I render locally without paid models?
 
 Yes. HTML-native mode renders with a local Chromium-based browser and ffmpeg and makes no paid
-video-model call. The Skill is MIT licensed; Didoo MCP usage follows Didoo's terms.
+video-model call.
+
+### What data does Didoo MCP receive?
+
+Didoo MCP is a remote service. Plan→MCP mode sends the reference media selected for transcription
+and the plan, target segments, named media files, and render settings needed for generation to
+Didoo. Didoo's handling of that content is described in its [Privacy Policy](https://didoo.ai/privacy)
+and [Terms of Service](https://didoo.ai/terms).
 
 ### Which agents can use Didoo Skill?
 

@@ -53,7 +53,7 @@ or request spans the renderer did not return, and it never writes back into the 
 Only `didoo_render_create` is billed in this flow. Before the first call for a target, and before any new
 take, show the user the target, model, resolution and estimated credits, and obtain explicit consent.
 The other MCP calls used here — asset uploads and lists, the optional Brand Kit read and `didoo_render_get` —
-are free and need no separate permission. A retry of the same approved request with the same
+are free and need no separate payment approval. A retry of the same approved request with the same
 idempotency key needs no fresh consent; a different target, model or resolution, a changed plan or a
 new take does.
 
