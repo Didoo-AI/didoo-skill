@@ -1,6 +1,6 @@
 ---
 name: viral-video-remake
-description: Creates finished videos with Didoo AI by remaking a reference video, building from a brief or supplied media, or revising an earlier Didoo video. Use when the user wants a video planned, made, or changed, such as a product or brand ad, an explainer, a talking-head UGC clip, a podcast or street interview, a short drama, a listicle, a clip carrying titles, charts, diagrams, captions, motion graphics or a screen/UI demo, or an HTML/CSS animation. Also applies when the request only implies a video, e.g. "make me a 30-second clip for this product", "remake this viral video with my brand", or "put this deck into a short film".
+description: Creates finished videos by remaking, recreating, or cloning a reference video (file or link), building from a brief or supplied media, or revising an earlier video. Use when the user wants a video planned, made, or changed, such as product or brand ads, explainers, talking-head or UGC clips, podcasts or street interviews, short dramas, listicles, clips with titles, charts, diagrams, captions, or motion graphics, screen/UI demos, or HTML/CSS animations. Also use when the request only implies a video, e.g. "make me a 30-second clip for this product", "remake this viral video with my brand", or "put this deck into a short film". Do not use for still images or audio-only work.
 ---
 
 # Didoo AI
