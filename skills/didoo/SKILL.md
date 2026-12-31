@@ -1,6 +1,6 @@
 ---
 name: didoo
-description: Direct a video with Didoo AI — author an HTML-native local video, or read a brief, reference or supplied material into a plan.json for Didoo to build. Use to direct, plan, remake, revise or generate a video, edit an HTML video, or edit a plan.json.
+description: Creates finished videos with Didoo AI by remaking a reference video, building from a brief or supplied media, or revising an earlier Didoo video. Use when the user wants a video planned, made, or changed: a product or brand ad, an explainer, a talking-head UGC clip, a podcast or street interview, a short drama, a listicle, a clip carrying titles, charts, diagrams, captions, motion graphics or a screen/UI demo, or an HTML/CSS animation. Also applies when the request only implies a video, e.g. "make me a 30-second clip for this product", "remake this viral video with my brand", or "put this deck into a short film".
 ---
 
 # Didoo AI
