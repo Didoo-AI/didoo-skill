@@ -6,13 +6,14 @@
 
 <h2 align="center">复刻任意爆款视频。或者，从零开始创作。</h2>
 
-<p align="center">Didoo Skill 是面向编程 agent 的开源 Agent Skill。保留让它奏效的结构，换成你的内容：把一条已经跑通的视频复刻成你的产品、品牌或故事，也可以只凭一段需求从零创作。不用拍摄，也不用手动拖时间线。你可以通过 Didoo MCP 调用付费视频模型，也可以完全在本地用 HTML 渲染成片。</p>
+<p align="center"><strong>借用它奏效的结构，换成你的内容。</strong><br>
+把一条参考视频或一段需求，用你的产品、品牌、声音和故事，变成属于你的成片——不用拍摄，也不用手动拖时间线。你可以通过 Didoo MCP 调用付费视频模型，也可以完全在本地用 HTML 渲染。面向 Claude Code、Codex 等编程 agent 的开源 Agent Skill。</p>
 
 <p align="center">
-  <a href="#install"><strong>安装</strong></a> &nbsp;·&nbsp;
   <a href="#why-didoo-skill"><strong>为什么选 Didoo</strong></a> &nbsp;·&nbsp;
+  <a href="#install"><strong>安装</strong></a> &nbsp;·&nbsp;
   <a href="#what-you-can-make"><strong>能做什么</strong></a> &nbsp;·&nbsp;
-  <a href="#two-production-modes"><strong>两种生产方式</strong></a> &nbsp;·&nbsp;
+  <a href="#render-paths"><strong>渲染方式</strong></a> &nbsp;·&nbsp;
   <a href="./README.md"><strong>English</strong></a>
 </p>
 
@@ -22,6 +23,22 @@
   <a href="https://agentskills.io"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-compatible-4B5563?style=flat-square"></a>
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2F855A?style=flat-square"></a>
 </p>
+
+<a id="why-didoo-skill"></a>
+
+## 为什么选 Didoo Skill
+
+- **从已经跑通的视频开始，而不是从空白提示词开始。** 给它一个参考文件或链接。它会读出结构、
+  节奏和制作选择，再用你的产品、品牌、声音和故事重建这条片子。保留它奏效的方法，把内容换成
+  你的。
+- **或者，从一个想法开始。** 没有参考片？描述你想要的视频，Didoo Skill 会从这段需求开始构建。
+- **付费模型或本地 HTML，由你选。** 连接 Didoo MCP，使用转录、可选的 Brand Kit 读取和付费视频
+  模型生成；或者走 HTML 原生模式，用 HTML 和本地素材编写视频，再在自己机器上用 Chromium 和
+  ffmpeg 渲染 MP4——不发起 MCP 渲染，也不调用付费视频模型。
+- **先看方案和估价，再确认生成。** 调用付费工具前，Didoo Skill 会展示目标、模型、分辨率和
+  估算积分，并等待你的明确同意。在 plan→MCP 模式中，你会先审阅 `plan.json`。
+- **开源，就在你的编程 agent 里。** MIT 许可——可读、可改、可扩展；支持 Claude Code、Codex、Cursor、
+  Gemini CLI、Grok Build 和其他 Agent Skills 客户端。
 
 <a id="install"></a>
 
@@ -75,29 +92,6 @@ grok plugin install didoo --trust
 
 `--trust` 会启用插件的 Skill 和 MCP 服务器；只安装你信任的来源。
 
-<a id="why-didoo-skill"></a>
-
-## 为什么选 Didoo Skill
-
-### 从一条已经跑通的视频开始
-
-给它一条参考视频或链接。它读出结构、节奏和制作选择，再为你的产品、品牌、声音和故事重建这条
-片子。保留奏效的手法，换掉应该属于你的部分。
-
-### 或者，从零开始
-
-没有参考片？描述你想要的视频。Skill 从一段需求开始构建。
-
-### 付费模型，或完全本地 HTML
-
-连接 Didoo MCP，使用转录、可选的 Brand Kit 读取和付费视频模型生成。或者选择 HTML 原生模式：
-用 HTML 和本地素材编写视频，再在自己机器上用 Chromium 和 ffmpeg 渲染 MP4。不需要 MCP 渲染。
-
-### 先看方案和报价，再确认生成
-
-在 plan→MCP 模式中，第一份产出是可审阅的 `plan.json`。调用付费工具前，Skill 会展示目标、
-模型、分辨率和估算积分；你确认后才会生成。只有 `didoo_render_create` 会扣积分。
-
 <a id="what-you-can-make"></a>
 
 ## 能做什么
@@ -126,9 +120,9 @@ grok plugin install didoo --trust
 
 你可以给 agent 本地参考视频、图片、音频、已有素材，或已有的 `plan.json`。
 
-<a id="two-production-modes"></a>
+<a id="render-paths"></a>
 
-## 两种生产方式
+## 两种渲染方式
 
 | 模式 | 产出 | 渲染路径 |
 | --- | --- | --- |

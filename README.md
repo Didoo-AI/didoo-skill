@@ -6,13 +6,14 @@
 
 <h2 align="center">Remake any viral video. Or create one from scratch.</h2>
 
-<p align="center">Didoo Skill is an open-source Agent Skill for coding agents. Keep the structure that works and make it yours: remake a video that already works for your product, brand, or story — or create a new one from a single brief. No shoot, no manual timeline. Use paid video models through Didoo MCP, or render the whole video locally with HTML.</p>
+<p align="center"><strong>Borrow the structure. Make it yours.</strong><br>
+Turn a reference video or a single brief into a finished video for your product, brand, voice, and story. No shoot, no manual timeline. Use paid video models through Didoo MCP, or render entirely locally with HTML. An open-source Agent Skill for Claude Code, Codex, and other coding agents.</p>
 
 <p align="center">
-  <a href="#install"><strong>Install</strong></a> &nbsp;·&nbsp;
   <a href="#why-didoo-skill"><strong>Why Didoo</strong></a> &nbsp;·&nbsp;
+  <a href="#install"><strong>Install</strong></a> &nbsp;·&nbsp;
   <a href="#what-you-can-make"><strong>What you can make</strong></a> &nbsp;·&nbsp;
-  <a href="#two-production-modes"><strong>Two modes</strong></a> &nbsp;·&nbsp;
+  <a href="#render-paths"><strong>Render paths</strong></a> &nbsp;·&nbsp;
   <a href="./README.zh-CN.md"><strong>简体中文</strong></a>
 </p>
 
@@ -22,6 +23,28 @@
   <a href="https://agentskills.io"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-compatible-4B5563?style=flat-square"></a>
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2F855A?style=flat-square"></a>
 </p>
+
+<a id="why-didoo-skill"></a>
+
+## Why Didoo Skill
+
+- **Start from a video that already works — not a blank prompt.** Give Didoo Skill a reference file or
+  a link. It reads the structure, pacing, and production choices that make the video work, then
+  rebuilds the piece with your product, brand, voice, and story. Keep the method; replace what
+  should be yours.
+- **Or start with nothing but an idea.** No reference? Describe the video you want. Didoo Skill
+  builds the production from a single brief.
+- **Paid models. Local HTML. Your call.** Connect Didoo MCP for transcription, optional Brand Kit
+  reads, and paid video-model generation. Or go HTML-native: author the video in HTML with local
+  media, then render the MP4 on your machine with Chromium and ffmpeg — no MCP render, no paid
+  video-model call.
+- **See the plan and estimate first.** Before a paid call, Didoo Skill shows the target, model,
+  resolution, and estimated credits, and waits for your approval. In plan→MCP mode, the first
+  deliverable is a `plan.json` for you to review.
+- **Open source, inside your agent.** MIT licensed — read it, fork it, extend it. Works with
+  Claude Code, Codex, Cursor, Gemini CLI, Grok Build, and other Agent Skills clients.
+
+<a id="install"></a>
 
 ## Install
 
@@ -79,30 +102,6 @@ grok plugin install didoo --trust
 
 `--trust` activates the plugin's Skill and MCP server; install only from sources you trust.
 
-## Why Didoo Skill
-
-### Start from a video that already works
-
-Give the Skill a reference video or a link to one. It reads the structure, pacing, and production
-choices that make it work, then rebuilds the piece for your product, brand, voice, and story. Keep
-the method; replace what should be yours.
-
-### Or start from nothing
-
-No reference? Describe the video you want. The Skill builds the production from a single brief.
-
-### Paid models or fully local HTML
-
-Connect Didoo MCP for transcription, optional Brand Kit reads, and paid video-model generation. Or
-choose HTML-native mode: author the video in HTML with local media, then render the MP4 on your own
-machine with Chromium and ffmpeg. No MCP render is required.
-
-### Review before you spend
-
-In plan→MCP mode, the first deliverable is a reviewable `plan.json`. Before a paid call, the Skill
-shows the target, model, resolution, and estimated credits; nothing is generated until you approve.
-Only `didoo_render_create` charges credits.
-
 ## What you can make
 
 - **Viral video remakes** — keep the proven structure, pacing, and production choices; replace the
@@ -136,7 +135,9 @@ Only `didoo_render_create` charges credits.
 You can give the agent a local reference video, images, audio, existing material, or an existing
 `plan.json`.
 
-## Two production modes
+<a id="render-paths"></a>
+
+## Two render paths
 
 | Mode | What you get | Render path |
 | --- | --- | --- |
