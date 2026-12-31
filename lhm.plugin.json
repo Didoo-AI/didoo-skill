@@ -9,6 +9,26 @@
   "homepage": "https://didoo.ai/mcp",
   "icon": "https://raw.githubusercontent.com/Didoo-AI/didoo-skill/main/assets/logo-512.png",
   "cloudEndpoint": "https://mcp.didoo.ai",
+  "deploymentOptions": [
+    {
+      "connection": {
+        "type": "http",
+        "url": "https://mcp.didoo.ai"
+      },
+      "installationMethod": "none",
+      "isRecommended": true,
+      "oauth": {
+        "type": "public",
+        "dynamicClientRegistration": true,
+        "pkce": "S256",
+        "scopes": [
+          "mcp:all"
+        ],
+        "authorizationServerMetadataUrl": "https://mcp.didoo.ai/.well-known/oauth-authorization-server",
+        "protectedResourceMetadataUrl": "https://mcp.didoo.ai/.well-known/oauth-protected-resource"
+      }
+    }
+  ],
   "tags": [
     "ai-video",
     "mcp",
