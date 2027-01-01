@@ -56,9 +56,9 @@ Only `didoo_render_create` is billed in this flow. Before the first call for a t
 take, show the user the target, model, resolution and estimated credits, and obtain explicit consent.
 The other MCP calls used here — asset uploads and lists, the optional Brand Kit read and `didoo_render_get` —
 are free and need no separate payment approval. A retry of the same approved request with the same
-idempotency key needs no fresh consent; a target that must be newly generated—because a different
-target, model or resolution was selected, the plan changed, or the user asks for a new take—does. A
-unit reused from the local reuse record is not a new paid target.
+idempotency key needs no fresh consent; a target that must be newly generated—because the requested
+target, content, model or resolution changed, or because the user asks for a new take—does. A unit
+reused from the local reuse record is not a new paid target.
 
 The model and resolution are the user's choices. Use the model's displayed name from the public
 pricing page's "What each video model costs" section at <https://didoo.ai/pricing>; the service resolves
@@ -137,12 +137,11 @@ The plan remains the content authority; its timeline and segment times are targe
 dependency-group files and the local reuse record outside the plan; do not add execution fields. A
 dependency group is kept and reused as a group. A requirement's complete plan files share the
 returned-unit reuse record. Another plan file in the same requirement may reuse a target unit only when
-the unit's target and complete render inputs match; plan filenames are provenance, and equal segment
+the requested target and complete render inputs match; plan filenames are provenance, and equal segment
 ids alone do not establish a match. Never reuse returned units across requirements. Each plan still
-keeps its own
-assembly manifest. A target is part of a unit's reuse inputs: the segments requested together are one
-unit, and their returned file is reused only as that unit. A whole-film result is delivered as one film
-and never becomes segment cache.
+keeps its own assembly manifest. A target is part of a unit's reuse inputs: the segments requested
+together are one unit, and their returned file is reused only as that unit. A whole-film result is
+delivered as one film and never becomes segment cache.
 
 Every returned unit must use the plan canvas and `timeline.frameRate`; previews, segment, group and
 whole-film returns share that rule, but their actual length is measured from the returned file rather
