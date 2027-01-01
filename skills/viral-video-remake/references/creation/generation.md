@@ -46,9 +46,11 @@ provenance, the requested segment ids, the unit's complete render-input fingerpr
 resolution, the request's version and renderer route, the asset mapping, the idempotency key, the
 returned `renderId` and status, the downloaded unit file path, the returned unit's measured duration and
 boundary, and the delivery profile version. The render-input fingerprint identifies material by its
-bytes, not by the uploaded assetId; the plan file name is provenance, not an input to reuse. It does not
-hold internal take/window timing or request spans the renderer did not return, and it never writes back
-into the plan. The `didoo.assembly@1` manifest is a separate selection of unit files for one assembly.
+bytes, not by the uploaded assetId; the plan file name is provenance, not an input to reuse. Each
+distinct reuse identity has its own entry; identical identities share one, while the same segment ids
+with different render inputs do not overwrite one another. It does not hold internal take/window timing
+or request spans the renderer did not return, and it never writes back into the plan. The
+`didoo.assembly@1` manifest is a separate selection of unit files for one assembly.
 
 ## Confirm the paid request
 
