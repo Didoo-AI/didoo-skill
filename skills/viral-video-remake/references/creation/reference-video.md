@@ -127,49 +127,53 @@ sharpen the account.
 
 ## Make time visible
 
-Use the task's Didoo MCP transcription capability for a spoken reference: its wording and word-level
-times are a strong starting point for following the argument and connecting speech to cuts,
-illustrations, reveals and emphasis. Give the tool the reference media (or the audio form it
-accepts) and the spoken language. Save the returned transcript at
-`evidence/ref/transcript.json`; the local transcript checks read it from that path. Keep it beside
-the reference and interpret its wording with the surrounding argument, visible names and context.
+Use Didoo MCP transcription for a spoken reference only when its words and word-level times are
+not already available. MCP takes a user asset, not a local path or a link. Upload the reference
+media (or an accepted audio/video form) with `didoo_asset_create_upload`, PUT it to the returned
+address with the returned headers, and call `didoo_asset_complete_upload`; then call
+`didoo_transcribe` with the returned `assetId` and the model the live tool schema requires. If the
+source container is not in the asset service's accepted types, prepare an accepted derivative
+locally first; an already accepted video or audio file needs no separate audio extraction.
 
-Transcription is the one step where stage 1 calls Didoo remotely. It needs no local setup or
-separate profile, and it does not create a Didoo project or any other state for this task.
-The reference media (or its audio form) is sent to Didoo MCP for that transcription; the public
-README's data section describes the upload, and only a render request is billed.
-Stage 1 must not install a local transcription runtime or create a project to obtain it.
+Uploading is free and leaves the asset in the user's library; the asset API has no delete
+operation. Transcription is the only paid stage-1 capability and charges by audio duration. Before
+uploading and transcribing, show the user the media, audio duration, transcription model and
+estimated credits from the live tool's current charge rule, and obtain one explicit approval for
+the upload and the charge. Do not transcribe a wordless reference, a reference with no audio
+stream, an already transcribed reference, or one the user declines: record the transcript gap and
+continue.
+
+Transcription is synchronous and has no idempotency key. A retry, including one after a timeout or
+a lost response, can charge again; do not retry automatically. A service error leaves the words
+unavailable rather than absent. The tool accepts no language: it detects the language and returns
+it as evidence. The returned language does not set the plan's `meta.language`. A suspected
+misdetection is a transcript-quality gap, not a reason to retry for a different language.
+
+The MCP result is a `{code,message,data}` response. Its successful `data` has `language`,
+`duration`, `text`, `segments`, `words`, `usage.audioSeconds` and `charge`. Convert it with
+`<skill-dir>/references/creation/transcript-from-mcp.mjs` and save the result at
+`evidence/ref/transcript.json`; the helper maps `segments` to `passages` with text and times and
+keeps the returned words as one top-level `words` array, so `measure-reference` does not count
+them twice. The file carries `format`, `source`, `language`, `audio_seconds`, `passages` and
+`words`, and the local transcript gates read it. An MCP assetId is not a plan material id and is
+never written into `plan.json`.
+
+Save the successful MCP result as a temporary JSON file and run:
+
+```bash
+node <skill-dir>/references/creation/transcript-from-mcp.mjs <result.json> \
+  --out evidence/ref/transcript.json
+```
+
+Read the timed words and group consecutive words at silences of roughly 0.3–0.5 s when a single
+segment covers a long passage; that grouping is for following the speech, not a rewrite of the
+transcript. Stage 1 must not install a local transcription runtime or create a project to obtain
+the words.
 
 When the piece is deliberately wordless, keep `turns: []` and pass
 `--expect-wordless --reason "<why>"` to `check-plan-transcript`; it prints a skip instead of the
 expected missing-passage warning. If word times stay out of reach and the task offers no route to
 them, read by frames and on-screen text.
-
-The transcript may arrive as a single `passages` entry covering the whole recording. Read the
-`words[]` inside it and break it where consecutive words are separated by a silence of roughly
-0.3–0.5 s or more: that recovers the phrase and pause structure the missing split would have
-carried; that shape is not a fault.
-
-Each passage carries `text`, `start_seconds`, `end_seconds` and `words[]`; each word carries `text`,
-its own `start_seconds` and `end_seconds`, and may also carry a recognition `score`. The file
-carries `format`, `source`, `language` and `audio_seconds`.
-
-Pass the reference's spoken language explicitly — the two-letter code the selected service supports,
-such as `zh` for Chinese, `en` for English, `es` for Spanish or `ko` for Korean. This is the
-reference's language, which need not be the language the new piece speaks: the plan's
-`meta.language` names the latter. Alignment support belongs to the selected service. A Chinese
-passage can still contain English brands and names while using `zh`; its timed characters help
-locate a phrase precisely, so group them into meaningful phrases when describing the reference and
-writing the new Script.
-
-The task may not know the reference's spoken language, and neither `meta.language` (the new piece's)
-nor the task's spoken-output language names it. Before transcribing, look for a free clue: a
-container language tag that is not `und` (`ffprobe -show_entries stream_tags=language`). The local
-media probe does not report language, and the MCP transcription capability needs an explicit
-language; it does not detect one. If the language is still unknown, choose one assumption, record it
-with the evidence, and read a short sample of the transcript before loading the whole file. A
-transcript that reads as a translation (or unrelated wording) is a wrong-language signal: retry once
-in the other language.
 
 The recognizer's spelling reflects its interpretation of the audio. Coined words
 and unfamiliar names are especially prone to substitutions, so a spelling difference alone cannot
@@ -177,13 +181,11 @@ establish a pronunciation error. For the new work,
 [Wording](script-and-time.md#write-the-words-that-will-be-spoken) expresses the words the renderer
 should speak; the plan has no separate pronunciation field.
 
-For speechless work, locate meaning through actions and changes in the scene. A successful MCP
-transcription response with no passages or words means the audio has no speech; record that and go
-on to the music read. Any auth, transport or service error means the service did not answer, which
-is not evidence of silence; a language switch cannot fix that. Treat the words as unavailable
-rather than absent, record that, and go on. The picture is the free cross-check: frames with nobody
-speaking and no burned-in text support "no speech", while a face mid-sentence or a burned-in
-subtitle does not.
+A successful MCP result with empty `segments`, empty `words` and empty `text` means the audio has no
+speech; record that and go on to the music read. Text or words without timed segments is an
+incomplete result, not evidence of silence. The picture is the free cross-check: frames with
+nobody speaking and no burned-in text support "no speech", while a face mid-sentence or a
+burned-in subtitle does not.
 
 Local media tool (`<skill-dir>/references/creation/media.mjs`):
 

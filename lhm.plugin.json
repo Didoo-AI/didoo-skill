@@ -2,7 +2,7 @@
   "identifier": "didoo",
   "name": "Didoo AI MCP",
   "version": "0.1.0",
-  "description": "Remake viral videos or create original videos with Didoo. Connect over OAuth to transcribe references, read your Brand Kit, and render video from a plan and your materials. Paid video generation uses credits.",
+  "description": "Remake viral videos or create original videos with Didoo. Connect over OAuth to transcribe references, read your Brand Kit, and render video from a plan and your materials. Transcription and video generation use credits.",
   "author": "Didoo AI",
   "authorUrl": "https://github.com/Didoo-AI",
   "category": "media-generate",

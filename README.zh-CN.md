@@ -32,11 +32,11 @@
   节奏和制作选择，再用你的产品、品牌、声音和故事重建这条片子。保留它奏效的方法，把内容换成
   你的。
 - **或者，从一个想法开始。** 没有参考片？描述你想要的视频，Didoo Skill 会从这段需求开始构建。
-- **付费模型或本地 HTML，由你选。** 连接 Didoo MCP，使用转录、可选的 Brand Kit 读取和付费视频
+- **付费模型或本地 HTML，由你选。** 连接 Didoo MCP，使用付费转录、可选的 Brand Kit 读取和付费视频
   模型生成；或者走 HTML 原生模式，用 HTML 和本地素材编写视频，再在自己机器上用 Chromium 和
   ffmpeg 渲染 MP4——不发起 MCP 渲染，也不调用付费视频模型。
-- **先看方案和估价，再确认生成。** 调用付费工具前，Didoo Skill 会展示目标、模型、分辨率和
-  估算积分，并等待你的明确同意。在 plan→MCP 模式中，你会先审阅 `plan.json`。
+- **先看费用，再确认。** 转写或渲染前，Didoo Skill 会展示要上传或生成的对象、相关模型和分辨率
+  以及估算积分，并等待你的明确同意。在 plan→MCP 模式中，你会先审阅 `plan.json`。
 - **开源，就在你的编程 agent 里。** MIT 许可——可读、可改、可扩展；支持 Claude Code、Codex、Cursor、
   Gemini CLI、Grok Build 和其他 Agent Skills 客户端。
 
@@ -138,8 +138,8 @@ ffmpeg 生成 MP4。这个模式不创建 plan，也不发起 MCP 渲染。
 ## 环境要求
 
 - 能读取 Skill 并运行其 Node.js 脚本的编程 agent。
-- **Plan→MCP：** 支持远程 OAuth 的 Didoo MCP；需要取参考片时还有 `yt-dlp`；本地测量需要
-  `ffmpeg` 和 `ffprobe`。
+- **Plan→MCP：** 支持远程 OAuth 的 Didoo MCP；能把文件上传到 MCP 素材 API 返回的预签名地址；
+  需要取参考片时还有 `yt-dlp`；本地测量需要 `ffmpeg` 和 `ffprobe`。
 - **HTML 原生：** Node.js 22.4 或更新版本、系统 Chromium 内核浏览器，以及 `ffmpeg`/`ffprobe`。
   Skill 不会下载或安装浏览器。
 - 用于渲染和拼装的可写本地工作目录。
@@ -149,7 +149,8 @@ ffmpeg 生成 MP4。这个模式不创建 plan，也不发起 MCP 渲染。
 
 ## 费用与授权
 
-只有 `didoo_render_create` 会扣积分。调用付费工具前，Skill 会展示目标、模型、分辨率和按公开
+`didoo_transcribe` 按音频时长扣积分，`didoo_render_create` 按视频生成扣积分。调用任一付费工具前，
+Skill 会展示要上传或生成的对象、相关模型和分辨率以及按 MCP 当前计费规则或公开
 [Didoo 价格页](https://didoo.ai/pricing)估算的积分，并等待你的明确同意。
 
 如果 Didoo MCP 不可用，转录会按缺口记录，阶段二会说明阻塞并停下；Skill 不会回退到产品 CLI。
@@ -181,7 +182,7 @@ Didoo MCP 注册；用其他方式安装 Skill 时，需要通过 <https://didoo
 
 ### Didoo MCP 会接收哪些数据？
 
-Didoo MCP 是远程服务。plan→MCP 模式会把选作转录的参考媒体，以及生成所需的 plan、目标段、点名的媒体
+Didoo MCP 是远程服务。plan→MCP 模式会把选作转录的参考媒体（它会留在你的 Didoo 素材库），以及生成所需的 plan、目标段、点名的媒体
 文件和渲染设置发送给 Didoo。Didoo 对这些内容的处理见其[隐私政策](https://didoo.ai/privacy)和[服务条款](https://didoo.ai/terms)。
 
 ### 支持哪些 agent？

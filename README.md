@@ -34,12 +34,12 @@ Turn a reference video or a single brief into a finished video for your product,
   should be yours.
 - **Or start with nothing but an idea.** No reference? Describe the video you want. Didoo Skill
   builds the production from a single brief.
-- **Paid models. Local HTML. Your call.** Connect Didoo MCP for transcription, optional Brand Kit
+- **Paid models. Local HTML. Your call.** Connect Didoo MCP for paid transcription, optional Brand Kit
   reads, and paid video-model generation. Or go HTML-native: author the video in HTML with local
   media, then render the MP4 on your machine with Chromium and ffmpeg — no MCP render, no paid
   video-model call.
-- **See the plan and estimate first.** Before a paid call, Didoo Skill shows the target, model,
-  resolution, and estimated credits, and waits for your approval. In plan→MCP mode, the first
+- **See the cost first.** Before a transcription or render, Didoo Skill shows the media or target,
+  model and resolution where relevant, and estimated credits, and waits for your approval. In plan→MCP mode, the first
   deliverable is a `plan.json` for you to review.
 - **Open source, inside your agent.** MIT licensed — read it, fork it, extend it. Works with
   Claude Code, Codex, Cursor, Gemini CLI, Grok Build, and other Agent Skills clients.
@@ -155,8 +155,8 @@ request an MCP render.
 ## Requirements
 
 - A coding agent that can read the Skill and run its Node.js scripts.
-- **Plan→MCP:** Didoo MCP with remote OAuth; `yt-dlp` when fetching a reference video; `ffmpeg` and
-  `ffprobe` for local measurements.
+- **Plan→MCP:** Didoo MCP with remote OAuth; a way to upload a file to the presigned address returned
+  by its asset API; `yt-dlp` when fetching a reference video; `ffmpeg` and `ffprobe` for local measurements.
 - **HTML-native:** Node.js 22.4 or newer, a system Chromium-based browser, and `ffmpeg`/`ffprobe`.
   The Skill does not download or install a browser.
 - A writable local working directory for rendering and assembly.
@@ -167,9 +167,10 @@ install a product CLI or require a local Runtime Profile.
 
 ## Cost and approval
 
-Only `didoo_render_create` charges credits. Before a paid call, the Skill shows the target, model,
-resolution, and estimated credits from the public [Didoo pricing page](https://didoo.ai/pricing),
-then waits for your explicit approval.
+`didoo_transcribe` charges credits by audio duration, and `didoo_render_create` charges for video
+generation. Before either paid call, the Skill shows what it will upload or generate, the model and
+resolution where relevant, and estimated credits from the live MCP charge rule or the public
+[Didoo pricing page](https://didoo.ai/pricing), then waits for your explicit approval.
 
 If Didoo MCP is unavailable, transcription is recorded as a gap and stage 2 stops with the block
 explained. The Skill does not fall back to a product CLI.
@@ -205,8 +206,8 @@ video-model call.
 ### What data does Didoo MCP receive?
 
 Didoo MCP is a remote service. Plan→MCP mode sends the reference media selected for transcription
-and the plan, target segments, named media files, and render settings needed for generation to
-Didoo. Didoo's handling of that content is described in its [Privacy Policy](https://didoo.ai/privacy)
+(which remains in your Didoo asset library) and the plan, target segments, named media files, and
+render settings needed for generation to Didoo. Didoo's handling of that content is described in its [Privacy Policy](https://didoo.ai/privacy)
 and [Terms of Service](https://didoo.ai/terms).
 
 ### Which agents can use Didoo Skill?

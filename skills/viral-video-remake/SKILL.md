@@ -77,11 +77,12 @@ Stage 1 assembles supplied material only and builds no video; it ends when the p
    For a specific format or craft question, read `references/playbooks/index.md`; it routes to the page
    that owns it.
 
-2. Gather the evidence. A supplied reference is fetched with the reference fetch helper (which calls `yt-dlp`); its words are transcribed
-   through the task's Didoo MCP transcription tool and its pictures are read with the local media
-   tools. `references/creation/reference-video.md` owns the tools, the transcript, the measured
-   picture facts from `measure-reference` and how to record a clone's four notes. With no reference,
-   the brief and the supplied material are the evidence and nothing is decomposed.
+2. Gather the evidence. A supplied reference is fetched with the reference fetch helper (which calls `yt-dlp`);
+   its pictures are read with local media tools. When it has speech, its words come from the paid
+   MCP upload-and-transcription procedure in `references/creation/reference-video.md`, which also
+   owns the transcript, the measured picture facts from `measure-reference` and how to record a
+   clone's four notes. With no reference, the brief and the supplied material are the evidence and
+   nothing is decomposed.
 
 3. Read the supplied material by the role it will play, and declare that role rather than reading it
    off the file. A model reference is a generation input and need not appear in the film — an avatar
@@ -198,8 +199,8 @@ which relationships survive.
 ## Plan→MCP Stage 2 — request generation
 
 Read [generation requests](references/creation/generation.md). Every request carries the plan and a
-target segment list; never send a trimmed plan. Only `didoo_render_create` is paid; get user consent to
-target, model, resolution and estimated credits before it. Upload the plan's materials, request one
+target list; never send a trimmed plan. Here only `didoo_render_create` is paid; get consent
+to target, official model ID, resolution and estimated credits first. Upload plan materials, request one
 segment per call by default, and keep its MP4; assemble the final film with the local assembler, never
 re-encoding video. Request the whole film only when segment-based output cannot produce this plan,
 when assembly must be recovered, or when the user explicitly asks for one film — never because you

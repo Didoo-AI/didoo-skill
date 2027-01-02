@@ -123,8 +123,9 @@ supplied file is allowed, but a requirement for absent material is recorded as a
 | reference video | no reference to read | plan from the brief and the supplied material; nothing is decomposed |
 
 A supplied voice performance decides the words and the timing of its passage. Transcribe it through
-the task's Didoo MCP transcription capability to get its real wording and word times, write those
-words into `turns[].text`, keep
+the asset-upload and paid transcription procedure in
+[Reference video](reference-video.md#make-time-visible) to get its real wording and word times,
+write those words into `turns[].text`, keep
 that passage's picture reserved with `placeholder`, place the audio with a `sound` component whose
 material is that material id, take the passage's `duration` from the audio itself, and add no speech
 generation for that passage.

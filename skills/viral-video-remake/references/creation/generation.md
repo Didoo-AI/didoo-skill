@@ -43,7 +43,7 @@ create a segment or group cache; its measured actual length is what is delivered
 The local reuse record is execution state for one requirement, not plan content; the requirement's
 complete plan files share it. For each target unit it holds the source plan file and its fingerprint as
 provenance, the requested segment ids, the unit's complete render-input fingerprint, the model,
-resolution, the request's version and renderer route, the asset mapping, the idempotency key, the
+resolution, the request's version and renderer route, the exact serialized request body, the asset mapping, the idempotency key, the
 returned `renderId` and status, the downloaded unit file path, the returned unit's measured duration and
 boundary, and the delivery profile version. The render-input fingerprint identifies material by its
 bytes, not by the uploaded assetId; the plan file name is provenance, not an input to reuse. Each
@@ -54,22 +54,27 @@ or request spans the renderer did not return, and it never writes back into the 
 
 ## Confirm the paid request
 
-Only `didoo_render_create` is billed in this flow. Before the first call for a target, and before any new
-take, show the user the target, model, resolution and estimated credits, and obtain explicit consent.
+Only `didoo_render_create` is billed in this stage-2 flow; stage-1 transcription is billed separately
+when used. Before the first call for a target, and before any new take, show the user the target,
+official model ID, resolution and estimated credits, and obtain explicit consent.
 The other MCP calls used here — asset uploads and lists, the optional Brand Kit read and `didoo_render_get` —
 are free and need no separate payment approval. A retry of the same approved request with the same
 idempotency key needs no fresh consent; a target that must be newly generated—because the requested
 target, content, model or resolution changed, or because the user asks for a new take—does. A unit
 reused from the local reuse record is not a new paid target.
 
-The model and resolution are the user's choices. Use the model's displayed name from the public
-pricing page's "What each video model costs" section at <https://didoo.ai/pricing>; the service resolves
-that name. Read the current published rate and estimate from the planned seconds of the target units
-that will be newly generated. If the page is unavailable or the length is uncertain, say so and do not
-present a number as a quote. When the
-user has not chosen a model, recommend one from the models currently offered at the plan's resolution,
-based on the piece's style, requirements and current rates; the user still chooses. Resolution is the
-plan's `meta.resolution`. If the user chooses another resolution, change the plan and revalidate before
+The model and resolution are the user's choices. Pass the model's official ID from the live
+`didoo_render_create` schema; never pass a display label or the pricing page's URL slug. If the
+user names a display label, find its unambiguous official ID in the live schema; if no match is
+unambiguous, stop and ask. Use the public pricing page's "What each video model costs" section at
+<https://didoo.ai/pricing> for the display label, supported resolutions and current rate. Read that
+rate and estimate from the planned
+seconds of the target units that will be newly generated. If the page is unavailable, the model
+cannot be matched to a rate, or the length is uncertain, say so and do not present a number as a
+quote. When the user has not chosen a model, recommend one from the IDs the live schema accepts and
+the plan's resolution supports, based on the piece's style, requirements and current rates; the
+user still chooses. Resolution is the plan's
+`meta.resolution`. If the user chooses another resolution, change the plan and revalidate before
 the request; existing segment and group units no longer match.
 
 ## Upload the materials
@@ -103,29 +108,30 @@ upload expecting the same id.
 Send a `didoo_render_create` request with:
 
 - `version`: `"0.1"`, the render-route version. This is not the plan's `meta.contract`.
-- `design`: `{ "original": <the complete Script> }`. The outer key is the locked service's required
-  wrapper, not a plan variant.
+- `design`: a single-entry map `{ "original": <the complete Script> }`. Send exactly one entry per
+  request; separate plan variants stay separate plan files, never extra design entries.
 - `target`: the ordered segment ids for this unit, or every id for a whole film.
-- `model`: the user's chosen model name.
+- `model`: the user's chosen official model ID.
 - `idempotencyKey`: an opaque key new to this target request.
 
 Resolution travels in the plan's `meta.resolution`; do not invent a second resolution field. The
-request's design uses the plan content with only the material ids replaced. The wrapper, asset mapping
-and target exist only in the request, never in the plan.
+request's design uses the plan content with only the material ids replaced. The design map, asset
+mapping and target exist only in the request, never in the plan.
 
 The request copy is request data, not a plan: do not save it as `plan.json` or run the plan validators
 on it. Run those validators on the local plan before making the copy.
 
-Use one idempotency key for one request body. A retry after a lost response repeats the same request
-and key; the service returns the same render. Do not use one key for a different target or a changed
-body. A new target, a changed model or resolution, or a new take needs a new key and fresh consent.
+Use one idempotency key for one request body. The server hashes the serialized request, so a retry
+after a lost response reuses the exact same request bytes and key, not merely equivalent JSON. The
+service returns the same render. Do not use one key for a different target or a changed body. A
+new target, a changed model or resolution, or a new take needs a new key and fresh consent.
 Call `didoo_render_get` to follow a render rather than resubmitting it. Do not rely on a callback or an MCP
 task; both the create and the query return without waiting for the render.
 
-Before sending, write the idempotency key, target, model, resolution, the request's version, a
-fingerprint of the plan and the request, and the asset mapping to the local reuse record. After the
-response, add the returned `renderId` and status; after download, add each downloaded unit's file
-path. These are not plan
+Before sending, write the idempotency key, target, model, resolution, the request's version, the
+exact request body, a fingerprint of the plan and the request, and the asset mapping to the local
+reuse record. After the response, add the returned `renderId` and status; after download, add each
+downloaded unit's file path. These are not plan
 fields. A running render is not a reason for another
 create. Its output URL is valid for 24 hours and can be reissued by `didoo_render_get`; the result file is kept
 for 3 months, while the job record remains permanently queryable. Download a successful result promptly and store it
