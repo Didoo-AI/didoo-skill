@@ -7,11 +7,13 @@
 // Why it exists. The MCP result carries provider fields (segments, words, usage); the local
 // didoo.transcript@1 shape carries passages with text and times, plus one top-level words array.
 // Translating that by hand drops timings or writes words in both places, where measure-reference
-// counts them twice.
+// counts them twice. Hosts expose either the CallToolResult (structuredContent or content text)
+// or the service envelope/data directly, so the converter accepts all of those shapes.
 //
-// It checks: the result is a successful MCP response (or its data), the language and duration are
-// present, each segment and word has finite non-negative times, and text without timed segments is
-// refused. It does not judge recognition quality, language accuracy, speech content or billing.
+// It checks: the result is a successful service response, its data, or the MCP CallToolResult
+// carrying it; the language and duration are present; each segment and word has finite non-negative
+// times; and text without timed segments is refused. It does not judge recognition quality,
+// language accuracy, speech content or billing.
 //
 // Exit: 0 written; 2 usage, input, validation or IO failure.
 //
@@ -66,6 +68,24 @@ function requireSpan(item, where) {
 
 function mcpData(parsed) {
   if (!isObject(parsed)) fail('the MCP result must be a JSON object');
+  if (parsed.isError === true) {
+    const text = Array.isArray(parsed.content)
+      ? parsed.content.find((part) => part?.type === 'text' && typeof part.text === 'string')?.text
+      : undefined;
+    fail(`the MCP tool reported an error${text ? `: ${text}` : ''}`);
+  }
+  if (isObject(parsed.structuredContent)) {
+    parsed = parsed.structuredContent;
+  } else if (Array.isArray(parsed.content)) {
+    const content = parsed.content.find((part) => part?.type === 'text' && typeof part.text === 'string');
+    if (!content) fail('the MCP result has no text content');
+    try {
+      parsed = JSON.parse(content.text);
+    } catch {
+      fail('the MCP result content text is not JSON');
+    }
+    if (!isObject(parsed)) fail('the MCP result content text is not a JSON object');
+  }
   const envelope = 'code' in parsed || 'message' in parsed || 'data' in parsed;
   if (!envelope) return parsed;
   if (parsed.code !== 'ok') {

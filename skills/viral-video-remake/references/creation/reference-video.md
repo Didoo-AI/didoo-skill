@@ -150,9 +150,11 @@ unavailable rather than absent. The tool accepts no language: it detects the lan
 it as evidence. The returned language does not set the plan's `meta.language`. A suspected
 misdetection is a transcript-quality gap, not a reason to retry for a different language.
 
-The MCP result is a `{code,message,data}` response. Its successful `data` has `language`,
-`duration`, `text`, `segments`, `words`, `usage.audioSeconds` and `charge`. Convert it with
-`<skill-dir>/references/creation/transcript-from-mcp.mjs` and save the result at
+The service response is a `{code,message,data}` envelope; some hosts wrap it in a standard MCP
+result. Its successful `data` has `language`, `duration`, `text`, `segments`, `words`,
+`usage.audioSeconds` and `charge`. Save what the tool returned and convert it with
+`<skill-dir>/references/creation/transcript-from-mcp.mjs`, which accepts the envelope, its data or
+that MCP result; save the converted result at
 `evidence/ref/transcript.json`; the helper maps `segments` to `passages` with text and times and
 keeps the returned words as one top-level `words` array, so `measure-reference` does not count
 them twice. The file carries `format`, `source`, `language`, `audio_seconds`, `passages` and
