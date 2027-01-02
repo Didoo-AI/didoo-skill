@@ -151,7 +151,8 @@ ffmpeg 生成 MP4。这个模式不创建 plan，也不发起 MCP 渲染。
 
 `didoo_transcribe` 按音频时长扣积分，`didoo_render_create` 按视频生成扣积分。调用任一付费工具前，
 Skill 会展示要上传或生成的对象、相关模型和分辨率以及按 MCP 当前计费规则或公开
-[Didoo 价格页](https://didoo.ai/pricing)估算的积分，并等待你的明确同意。
+[Didoo 价格页](https://didoo.ai/pricing)估算的积分，并等待你的明确同意。素材上传与查询、可选的
+Brand Kit 读取和渲染进度查询免费。
 
 如果 Didoo MCP 不可用，转录会按缺口记录，阶段二会说明阻塞并停下；Skill 不会回退到产品 CLI。
 

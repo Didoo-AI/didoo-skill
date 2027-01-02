@@ -137,11 +137,12 @@ locally first; an already accepted video or audio file needs no separate audio e
 
 Uploading is free and leaves the asset in the user's library; the asset API has no delete
 operation. Transcription is the only paid stage-1 capability and charges by audio duration. Before
-uploading and transcribing, show the user the media, audio duration, transcription model and
-estimated credits from the live tool's current charge rule, and obtain one explicit approval for
-the upload and the charge. Do not transcribe a wordless reference, a reference with no audio
-stream, an already transcribed reference, or one the user declines: record the transcript gap and
-continue.
+uploading and transcribing, show the user the media, audio duration, transcription model,
+estimated credits from the live tool's current charge rule, and that the uploaded asset remains in
+the user's library; obtain one explicit approval for the upload and the charge. Do not transcribe
+a wordless reference, a reference with no audio stream, an already transcribed reference, or one
+the user declines to transcribe: record the transcript gap and continue. If the host cannot upload
+the asset, record the same gap.
 
 Transcription is synchronous and has no idempotency key. A retry, including one after a timeout or
 a lost response, can charge again; do not retry automatically. A service error leaves the words

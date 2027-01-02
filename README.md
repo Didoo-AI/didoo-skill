@@ -170,7 +170,8 @@ install a product CLI or require a local Runtime Profile.
 `didoo_transcribe` charges credits by audio duration, and `didoo_render_create` charges for video
 generation. Before either paid call, the Skill shows what it will upload or generate, the model and
 resolution where relevant, and estimated credits from the live MCP charge rule or the public
-[Didoo pricing page](https://didoo.ai/pricing), then waits for your explicit approval.
+[Didoo pricing page](https://didoo.ai/pricing), then waits for your explicit approval. Asset
+uploads and lists, optional Brand Kit reads, and render-status queries are free.
 
 If Didoo MCP is unavailable, transcription is recorded as a gap and stage 2 stops with the block
 explained. The Skill does not fall back to a product CLI.
