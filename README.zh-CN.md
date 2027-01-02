@@ -191,7 +191,7 @@ Cursor、Gemini CLI、Grok Build 和 WorkBuddy。
 
 ### Didoo Skill 是开源的吗？
 
-是。Skill 采用 MIT 许可，CMU Pronouncing Dictionary 数据采用 ISC 许可；见第三方声明。
+是。Skill 采用 MIT 许可，CMU Pronouncing Dictionary 数据采用卡内基梅隆大学的 BSD-style 许可，npm wrapper 采用 ISC 许可；见第三方声明。
 
 ## 仓库结构
 
@@ -215,6 +215,6 @@ Agent Skills CLI 只会安装 `skills/viral-video-remake/` 里的内容。原生
 
 Didoo Skill 采用 [MIT License](./LICENSE) 发布。Copyright (c) 2026 Didoo AI。
 
-Skill 通过 `cmu-pronouncing-dictionary` 包包含 CMU Pronouncing Dictionary 数据，该数据采用
-ISC License；见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) 和
-`skills/viral-video-remake/references/creation/` 里的许可证文本。Didoo MCP 与第三方模型服务的使用受各自条款约束。
+Skill 通过 `cmu-pronouncing-dictionary` 包包含 CMU Pronouncing Dictionary 数据：数据采用卡内基梅隆大学的
+BSD-style 许可，npm wrapper 采用 ISC License；见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) 和
+`skills/viral-video-remake/references/creation/` 里的完整许可证文本。Didoo MCP 与第三方模型服务的使用受各自条款约束。

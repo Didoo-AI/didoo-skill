@@ -216,8 +216,8 @@ Codex, Cursor, Gemini CLI, Grok Build, and WorkBuddy.
 
 ### Is Didoo Skill open source?
 
-Yes. The Skill is MIT licensed. The CMU Pronouncing Dictionary data is ISC licensed; see the
-third-party notices.
+Yes. The Skill is MIT licensed. The CMU Pronouncing Dictionary data is under Carnegie Mellon
+University's BSD-style license and the npm wrapper is ISC licensed; see the third-party notices.
 
 ## Repository layout
 
@@ -242,7 +242,8 @@ load the Skill and `.mcp.json`.
 
 Didoo Skill is released under the [MIT License](./LICENSE). Copyright (c) 2026 Didoo AI.
 
-The Skill includes CMU Pronouncing Dictionary data via the `cmu-pronouncing-dictionary` package,
-distributed under the ISC License; see [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) and the
-license text under `skills/viral-video-remake/references/creation/`. Use of Didoo MCP and third-party model
+The Skill includes CMU Pronouncing Dictionary data via the `cmu-pronouncing-dictionary` package.
+The data is distributed under Carnegie Mellon University's BSD-style license and the npm wrapper
+under the ISC License; see [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) and the full license
+text under `skills/viral-video-remake/references/creation/`. Use of Didoo MCP and third-party model
 services is governed by their own terms.

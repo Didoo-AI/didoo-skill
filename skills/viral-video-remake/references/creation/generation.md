@@ -88,8 +88,8 @@ material id. In the request copy, replace only the local material `id` inside ea
 (`segments[].components[].material.id` and `generation[].references[].material.id`) with the
 assetId; leave component and segment ids, `placeholder.references[]`, character names and every other
 field unchanged, even when a string matches a material id. Do not add an execution field to the plan.
-The file must already have an accepted media type and the prepared rendition; [supplied media](supplied-media.md)
-owns the types and preparation.
+The file must already have an accepted media type and the prepared rendition; stage 1 owns the
+types and preparation, and [supplied media](supplied-media.md) owns the accepted list.
 
 This upload API is not idempotent. Each `didoo_asset_create_upload` makes a new asset id; a failed attempt
 leaves its id unusable and uncleaned. If create, PUT or complete fails, start that material again with
@@ -149,12 +149,12 @@ Every returned unit must use the plan canvas and `timeline.frameRate`; previews,
 whole-film returns share that rule, but their actual length is measured from the returned file rather
 than forced to the plan target. Do not invent a different output rate.
 
-Use the shipped `references/creation/assemble.mjs` to validate and combine the returned files. It reads
+Use the shipped `<skill-dir>/references/creation/assemble.mjs` to validate and combine the returned files. It reads
 the plan, a `didoo.assembly@1` manifest and `--out`. The manifest is an assembly input, not plan
 content: `{ "format": "didoo.assembly@1", "units": [{ "segments": ["hook"], "file": "returns/hook.mp4" }] }`.
 Each unit's `segments` is a contiguous run in plan order; together the units cover every segment once.
 File paths resolve relative to the manifest. Run it as
-`node references/creation/assemble.mjs plan.json --manifest assembly.json --out final.mp4`.
+`node <skill-dir>/references/creation/assemble.mjs plan.json --manifest assembly.json --out final.mp4`.
 
 The assembler requires each unit's container and video start at zero, sound aligned to the picture except
 for legal codec priming, square pixels and the plan canvas's display aspect, no rotation, and matching

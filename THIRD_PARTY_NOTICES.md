@@ -6,9 +6,9 @@ component is included under its own license.
 ## CMU Pronouncing Dictionary
 
 `skills/viral-video-remake/references/creation/cmu-pronouncing-dictionary.mjs` contains data
-from the `cmu-pronouncing-dictionary` package, licensed under the ISC License.
+from the `cmu-pronouncing-dictionary` package. The dictionary data is Copyright (C) 1993-2015
+Carnegie Mellon University and is distributed under its BSD-style license; the npm wrapper is
+Copyright (c) 2015 Zeke Sikelianos and is distributed under the ISC License.
 
-Copyright (c) 2015 Zeke Sikelianos
-
-The full ISC license text is in
+The full CMUdict and ISC license texts are in
 [`skills/viral-video-remake/references/creation/cmu-pronouncing-dictionary.LICENSE.txt`](https://github.com/Didoo-AI/didoo-skill/blob/main/skills/viral-video-remake/references/creation/cmu-pronouncing-dictionary.LICENSE.txt).
